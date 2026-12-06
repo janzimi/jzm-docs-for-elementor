@@ -1,0 +1,165 @@
+.jzmdocs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.jzmdocs-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Поддержка глобальной настройки Выравнивания списка */
+.jzmdocs-align-left .jzmdocs-item {
+    justify-content: flex-start;
+    text-align: left;
+}
+.jzmdocs-align-center .jzmdocs-item {
+    justify-content: center;
+    text-align: center;
+}
+.jzmdocs-align-right .jzmdocs-item {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+/* Поддержка позиции иконки/изображения */
+.jzmdocs-img-pos-right .jzmdocs-item {
+    flex-direction: row-reverse;
+}
+.jzmdocs-img-pos-right.jzmdocs-align-left .jzmdocs-item {
+    justify-content: flex-end;
+}
+.jzmdocs-img-pos-right.jzmdocs-align-right .jzmdocs-item {
+    justify-content: flex-start;
+}
+
+.jzmdocs-img-pos-center .jzmdocs-item {
+    flex-direction: column;
+}
+.jzmdocs-img-pos-center.jzmdocs-align-left .jzmdocs-item {
+    align-items: flex-start;
+}
+.jzmdocs-img-pos-center.jzmdocs-align-center .jzmdocs-item {
+    align-items: center;
+}
+.jzmdocs-img-pos-center.jzmdocs-align-right .jzmdocs-item {
+    align-items: flex-end;
+}
+
+.jzmdocs-image {
+    flex-shrink: 0;
+    display: inline-flex;
+}
+
+.jzmdocs-image img[data-jzmdocs-tooltip] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.jzmdocs-image img {
+    display: block;
+    max-width: 100%;
+}
+
+.jzmdocs-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.jzmdocs-icon[data-jzmdocs-tooltip] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.jzmdocs-icon i {
+    display: block;
+    line-height: 1;
+}
+
+.jzmdocs-icon svg {
+    display: block;
+}
+
+.jzmdocs-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.jzmdocs-align-center .jzmdocs-content,
+.jzmdocs-align-right .jzmdocs-content {
+    flex: 0 1 auto;
+}
+
+.jzmdocs-text {
+    display: inline-block;
+    word-break: break-word;
+    transition: color 0.3s ease;
+}
+
+.jzmdocs-item a {
+    text-decoration: none;
+    display: inline-block;
+    width: 100%;
+}
+
+.jzmdocs-list-with-separator .jzmdocs-item:not(:last-child) {
+    border-bottom-width: 1px;
+    border-bottom-style: dotted;
+    border-bottom-color: #ccc;
+    padding-bottom: 10px;
+}
+
+.elementor-editor-active .jzmdocs-item {
+    pointer-events: none;
+}
+
+.elementor-editor-active .jzmdocs-item a,
+.elementor-editor-active .jzmdocs-item .jzmdocs-image,
+.elementor-editor-active .jzmdocs-item .jzmdocs-icon {
+    pointer-events: auto;
+}
+
+/* Стили для тултипа */
+.jzmdocs-tooltip {
+    position: absolute;
+    z-index: 999999;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    opacity: 0;
+    transform: translateY(4px);
+    box-sizing: border-box;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.jzmdocs-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.jzmdocs-tooltip::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 767px) {
+    .jzmdocs-list:not(.jzmdocs-img-pos-center) .jzmdocs-item {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .jzmdocs-image {
+        margin-bottom: 0;
+    }
+}

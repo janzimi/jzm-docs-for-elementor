@@ -1,0 +1,1070 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: JZM Docs for Elementor 3.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/janzimi/jzm-docs-for-elementor/issues\n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00+0000\n"
+"Last-Translator: Janzimi\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Domain: jzm-docs-for-elementor\n"
+
+msgid "Document list widget for Elementor with a file-type icon set, uploads file manager, /docs/ short links, and automatic PDF digital signature parsing."
+msgstr "Виджет «Список документов» для Elementor с набором значков по типам файлов, файловым менеджером в uploads, короткими ссылками /docs/ и автопарсингом ЭЦП из PDF."
+
+msgid "Documents can only be uploaded via the File Manager (button in the widget or the File Manager menu)."
+msgstr "Документы загружаются только через «Файловый менеджер» (кнопка в виджете или меню «Файловый менеджер»)."
+
+msgid "Document uploads to the Media Library are disabled"
+msgstr "Загрузка документов в Медиабиблиотеку отключена"
+
+msgid "Documents can only be uploaded via the File Manager (button in the widget or the File Manager menu). Only images are allowed in the standard Media Library."
+msgstr "Документы загружаются только через «Файловый менеджер» (кнопка в виджете или меню «Файловый менеджер»). В стандартную Медиабиблиотеку разрешены только изображения."
+
+msgid "Rejected: "
+msgstr "Отклонено: "
+
+msgid "File Manager"
+msgstr "Файловый менеджер"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "JZM Docs for Elementor requires Elementor to be installed and activated."
+msgstr "Для работы плагина «JZM Docs for Elementor» необходимо установить и активировать Elementor."
+
+msgid "Documents & Signatures (JZM)"
+msgstr "Документы и ЭЦП (JZM)"
+
+msgid "{date}; {cn} {ou} {o}; certificate {cert}"
+msgstr "{date}; {cn} {ou} {o}; сертификат {cert}"
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "Site Documents (JZM Docs)"
+msgstr "Документы сайта (JZM Docs)"
+
+msgid "You do not have sufficient permissions."
+msgstr "Недостаточно прав доступа."
+
+msgid "0 B"
+msgstr "0 Б"
+
+msgid "Total files (%s)"
+msgstr "Всего файлов (%s)"
+
+msgid "Signed PDFs"
+msgstr "PDF с ЭЦП"
+
+msgid "Unsigned PDFs"
+msgstr "PDF без ЭЦП"
+
+msgid "Unused"
+msgstr "Без виджета"
+
+msgid "Short links"
+msgstr "Короткие ссылки"
+
+msgid "on (%d)"
+msgstr "вкл (%d)"
+
+msgid "off"
+msgstr "выкл"
+
+msgid "Needs transliteration: %d"
+msgstr "Нужен транслит: %d"
+
+msgid "%d more PDF has not been checked for a digital signature."
+msgid_plural "%d more PDFs have not been checked for digital signatures."
+msgstr[0] "Ещё %d PDF не проверен на ЭЦП."
+msgstr[1] "Ещё %d PDF не проверены на ЭЦП."
+msgstr[2] "Ещё %d PDF не проверены на ЭЦП."
+
+msgid "Click \"Sync\" in the <a href=\"%s\">plugin settings</a>."
+msgstr "Нажмите «Синхронизировать» в <a href=\"%s\">настройках плагина</a>."
+
+msgid "Top downloads"
+msgstr "Скачиваемые документы"
+
+msgid "Last 7 days"
+msgstr "За 7 дней"
+
+msgid "All time"
+msgstr "За всё время"
+
+msgid "No downloads recorded in the last 7 days."
+msgstr "За последние 7 дней скачиваний пока не зафиксировано."
+
+msgid "Download statistics are empty."
+msgstr "Статистика скачиваний пока пуста."
+
+msgid "Refresh folder summary"
+msgstr "Обновить сводку по папке"
+
+msgid "Updated at %s ↻"
+msgstr "Обновлено в %s ↻"
+
+msgid "Quick Start — JZM Docs for Elementor"
+msgstr "Быстрый старт — JZM Docs for Elementor"
+
+msgid "Quick Start"
+msgstr "Быстрый старт"
+
+msgid "You do not have sufficient permissions to configure this plugin."
+msgstr "Недостаточно прав для настройки плагина."
+
+msgid "Folded Corner"
+msgstr "С уголком"
+
+msgid "Outline"
+msgstr "Контурные"
+
+msgid "Solid Badge"
+msgstr "Плашка"
+
+msgid "Quick Start • v%s"
+msgstr "Быстрый старт • v%s"
+
+msgid "Welcome to JZM Docs for Elementor"
+msgstr "Добро пожаловать в JZM Docs for Elementor"
+
+msgid "Configure the basic settings in one minute so the plugin is ready for publishing documents and digitally signed PDFs."
+msgstr "Настройте базовые параметры за 1 минуту — плагин сразу будет готов к публикации документов и PDF с ЭЦП."
+
+msgid "1. Document storage folder"
+msgstr "1. Папка хранения документов"
+
+msgid "Must be located inside <code>wp-content/uploads</code>. If the folder does not exist yet, it will be created automatically."
+msgstr "Должна находиться внутри <code>wp-content/uploads</code>. Если папки ещё нет, плагин создаст её автоматически."
+
+msgid "2. Short links for reports and direct sharing"
+msgstr "2. Короткие ссылки для отчётов и публикаций"
+
+msgid "Enable short links like <code>%s</code>"
+msgstr "Включить короткие ссылки вида <code>%s</code>"
+
+msgid "Link prefix:"
+msgstr "Префикс ссылки:"
+
+msgid "Short links stay intact when moving files between subfolders and are easy to share in official reports."
+msgstr "Короткие ссылки не ломаются при переносе файлов между подпапками и удобно вставляются в официальные отчёты."
+
+msgid "3. Document icon style"
+msgstr "3. Стиль значков документов"
+
+msgid "4. Digital signature (PDF) parsing"
+msgstr "4. Электронная подпись (ЭЦП) из PDF"
+
+msgid "Automatically extract digital signature details (date, signer name, title, organization, certificate)"
+msgstr "Автоматически извлекать реквизиты ЭЦП (дата, ФИО, должность, организация, сертификат)"
+
+msgid "Signed PDFs receive a certificate icon, and signature details appear in a tooltip on hover or tap."
+msgstr "Подписанный PDF получает значок сертификата, а данные ЭЦП показываются во всплывающей подсказке при наведении и нажатии."
+
+msgid "5. WordPress Media Library protection (optional)"
+msgstr "5. Защита стандартной Медиабиблиотеки WordPress (опционально)"
+
+msgid "Allow only images in the standard Media Library (upload documents via File Manager)"
+msgstr "Разрешить в стандартной Медиатеке только изображения (документы — через Файловый менеджер)"
+
+msgid "Disabled by default. Recommended if you want editors to keep heavy PDFs out of the Media Library and database."
+msgstr "По умолчанию выключено. Рекомендуется включать, чтобы сотрудники не загружали тяжёлые PDF-отчёты в Медиатеку, перегружая базу данных и сервер."
+
+msgid "Save and open File Manager"
+msgstr "Сохранить и открыть Файловый менеджер"
+
+msgid "Skip and go to all settings"
+msgstr "Пропустить и перейти ко всем настройкам"
+
+msgid "Document List"
+msgstr "Список документов"
+
+msgid "Content"
+msgstr "Содержимое"
+
+msgid "Icon Hover Tooltip"
+msgstr "Текст при наведении на значок"
+
+msgid "Automatically populated with digital signature details when a signed PDF is selected."
+msgstr "При выборе подписанного PDF заполняется автоматически данными ЭЦП."
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "List Item"
+msgstr "Элемент списка"
+
+msgid "Link"
+msgstr "Ссылка"
+
+msgid "Re-read digital signature from the linked file"
+msgstr "Перечитать ЭЦП из текущего файла ссылки"
+
+msgid "Select / Upload File"
+msgstr "Выбрать / Загрузить файл"
+
+msgid "Sig"
+msgstr "ЭЦП"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Icon"
+msgstr "Значок"
+
+msgid "Image"
+msgstr "Изображение"
+
+msgid "List Items"
+msgstr "Элементы списка"
+
+msgid "First Item (Signed)"
+msgstr "Первый элемент (с ЭЦП)"
+
+msgid "Second Item (PDF)"
+msgstr "Второй элемент (PDF)"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Hover Color"
+msgstr "Цвет при наведении"
+
+msgid "Text Padding"
+msgstr "Отступы текста"
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "Position"
+msgstr "Позиционирование"
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "Top (Center)"
+msgstr "Сверху (по центру)"
+
+msgid "Right"
+msgstr "Справа"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Height"
+msgstr "Высота"
+
+msgid "Object Fit"
+msgstr "Режим вписывания"
+
+msgid "Cover"
+msgstr "Cover (заполнить)"
+
+msgid "Contain"
+msgstr "Contain (вписать)"
+
+msgid "Fill"
+msgstr "Fill (растянуть)"
+
+msgid "Scale Down"
+msgstr "Scale down (уменьшить)"
+
+msgid "Border Radius"
+msgstr "Скругление"
+
+msgid "Icons"
+msgstr "Значки"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Colors by File Type"
+msgstr "Цвета по типам файлов"
+
+msgid "Use individual colors for Signed PDF, PDF, DOC, XLS, PPT, and ZIP from the global plugin settings."
+msgstr "Использовать индивидуальные цвета для ЭЦП, PDF, DOC, XLS, PPT, ZIP из глобальных настроек плагина."
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Uniform Icon Color"
+msgstr "Единый цвет значков"
+
+msgid "Gap to Text"
+msgstr "Отступ от текста"
+
+msgid "List & Separator"
+msgstr "Список и разделитель"
+
+msgid "Item Alignment"
+msgstr "Выравнивание элементов"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Items Spacing"
+msgstr "Расстояние между элементами"
+
+msgid "Enable Separator"
+msgstr "Включить разделитель"
+
+msgid "Style"
+msgstr "Стиль"
+
+msgid "Solid"
+msgstr "Сплошная"
+
+msgid "Double"
+msgstr "Двойная"
+
+msgid "Dotted"
+msgstr "Точечный пунктир"
+
+msgid "Dashed"
+msgstr "Штриховой пунктир"
+
+msgid "Spacing"
+msgstr "Отступ"
+
+msgid "Add items to the list"
+msgstr "Добавьте элементы в список"
+
+msgid "Page #%d"
+msgstr "Страница #%d"
+
+msgid "Insufficient permissions."
+msgstr "Недостаточно прав."
+
+msgid "File not found or outside the uploads directory."
+msgstr "Файл не найден или находится вне uploads."
+
+msgid "This file type cannot be renamed."
+msgstr "Недопустимый тип файла для переименования."
+
+msgid "Filename is already transliterated."
+msgstr "Имя файла уже в транслите."
+
+msgid "Failed to rename the file."
+msgstr "Не удалось переименовать файл."
+
+msgid "Transliterated: %s"
+msgstr "Переведено в транслит: %s"
+
+msgid "Done! Indexed short links: %1$d (removed stale entries: %2$d)."
+msgstr "Готово! Проиндексировано коротких ссылок: %1$d шт. (очищено устаревших записей: %2$d)."
+
+msgid "Site File Manager"
+msgstr "Файловый менеджер сайта"
+
+msgid "Select Default Folder"
+msgstr "Выберите папку по умолчанию"
+
+msgid "File Manager — Select Document"
+msgstr "Файловый менеджер — выбор документа"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Go up one level"
+msgstr "На уровень вверх"
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Go to default folder"
+msgstr "Перейти в папку по умолчанию"
+
+msgid "Default Folder"
+msgstr "Папка по умолчанию"
+
+msgid "New Folder"
+msgstr "Новая папка"
+
+msgid "Upload Files"
+msgstr "Загрузить с ПК"
+
+msgid "Search in folder..."
+msgstr "Поиск в папке..."
+
+msgid "Switch view (Grid / List)"
+msgstr "Переключить вид (Сетка / Список)"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Uploading files..."
+msgstr "Загрузка файлов..."
+
+msgid "Drop files here to upload to the current folder"
+msgstr "Отпустите файлы для загрузки в текущую папку"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Tip: Enter — select, F2 — rename, Del — delete"
+msgstr "Подсказка: Enter — выбрать, F2 — переименовать, Del — удалить"
+
+msgid "New name:"
+msgstr "Новое название:"
+
+msgid "Are you sure you want to delete the folder \"%s\" and all of its contents?"
+msgstr "Вы действительно хотите удалить папку со всем содержимым «%s»?"
+
+msgid "Are you sure you want to delete the file \"%s\"?"
+msgstr "Вы действительно хотите удалить файл «%s»?"
+
+msgid "Are you sure you want to delete the selected items (%d)?"
+msgstr "Вы действительно хотите удалить выбранные объекты (%d шт.)?"
+
+msgid "Enter the new folder name:"
+msgstr "Введите название новой папки:"
+
+msgid "Move (%d)"
+msgstr "Переместить (%d)"
+
+msgid "Copied!"
+msgstr "Скопировано!"
+
+msgid "Failed to read folder."
+msgstr "Ошибка чтения папки."
+
+msgid "Server connection error."
+msgstr "Ошибка соединения с сервером."
+
+msgid "Folders: %1$d | Files: %2$d"
+msgstr "Папок: %1$d | Файлов: %2$d"
+
+msgid "This folder is empty. Drag files here or create a new folder."
+msgstr "В этой папке пока пусто. Перетащите сюда файлы с ПК или создайте папку."
+
+msgid "Not used in any widget list on the site"
+msgstr "Не используется в списках на сайте"
+
+msgid "Link clicks: %d"
+msgstr "Переходов по ссылке: %d"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Short link:"
+msgstr "Короткая ссылка:"
+
+msgid "Copy short link"
+msgstr "Скопировать короткую ссылку"
+
+msgid "Checking PDF digital signature..."
+msgstr "Проверка ЭЦП сертификата..."
+
+msgid "Digitally signed (.pfx)"
+msgstr "Подписан ЭЦП (.pfx)"
+
+msgid "Copy signature details"
+msgstr "Скопировать данные ЭЦП"
+
+msgid "No digital signature found"
+msgstr "ЭЦП в файле не обнаружена"
+
+msgid "Used on pages (%d):"
+msgstr "Размещен на страницах (%d):"
+
+msgid "Open page in a new tab"
+msgstr "Открыть страницу в новой вкладке"
+
+msgid "Not used in lists"
+msgstr "Не используется в списках"
+
+msgid "Select This Folder"
+msgstr "Выбрать эту папку"
+
+msgid "Select Folder"
+msgstr "Выбрать папку"
+
+msgid "Selected path:"
+msgstr "Выбранный путь:"
+
+msgid "Delete selected (%d)"
+msgstr "Удалить выбранные (%d)"
+
+msgid "Delete selected"
+msgstr "Удалить выбранные"
+
+msgid "Selected items: %d"
+msgstr "Выбрано объектов: %d"
+
+msgid "Deletable:"
+msgstr "Доступно к удалению:"
+
+msgid "Select a file or folder to view its properties, digital signature details, and available actions."
+msgstr "Выберите файл или папку, чтобы увидеть свойства, данные ЭЦП и доступные действия."
+
+msgid "Select document (Enter)"
+msgstr "Выбрать документ (Enter)"
+
+msgid "Select document"
+msgstr "Выбрать документ"
+
+msgid "Open in new tab"
+msgstr "Открыть в новой вкладке"
+
+msgid "Copy direct link"
+msgstr "Копировать полную ссылку"
+
+msgid "Transliterate filename"
+msgstr "Перевести имя в транслит"
+
+msgid "Rename (F2)"
+msgstr "Переименовать (F2)"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Delete (Del)"
+msgstr "Удалить (Del)"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Filename on disk:"
+msgstr "Файл на диске:"
+
+msgid "Type:"
+msgstr "Тип:"
+
+msgid "Size:"
+msgstr "Размер:"
+
+msgid "Modified:"
+msgstr "Изменен:"
+
+msgid "Link clicks:"
+msgstr "Переходов по ссылке:"
+
+msgid "Failed to create folder."
+msgstr "Ошибка создания папки."
+
+msgid "Uploading (%d)..."
+msgstr "Загрузка (%d)..."
+
+msgid "Uploading: %s"
+msgstr "Загрузка: %s"
+
+msgid "Upload failed."
+msgstr "Ошибка при загрузке."
+
+msgid "Connection error while uploading file."
+msgstr "Сбой соединения при загрузке файла."
+
+msgid "Transliteration failed."
+msgstr "Ошибка транслитерации."
+
+msgid "Rename failed."
+msgstr "Ошибка переименования."
+
+msgid "Delete failed."
+msgstr "Ошибка удаления."
+
+msgid "Batch delete failed."
+msgstr "Ошибка пакетного удаления."
+
+msgid "Move failed."
+msgstr "Ошибка перемещения."
+
+msgid "Selected file %s (automatic PDF signature parsing is disabled)."
+msgstr "Выбран файл %s (автопарсинг ЭЦП отключен)."
+
+msgid "Digital signature detected:"
+msgstr "ЭЦП распознана:"
+
+msgid "No digital signature found — file-type icon applied."
+msgstr "ЭЦП не обнаружена — установлен значок по типу файла."
+
+msgid "File Manager module is not loaded yet. Please refresh the editor page."
+msgstr "Модуль файлового менеджера ещё не загружен. Обновите страницу редактора."
+
+msgid "Please select a file or enter a URL first."
+msgstr "Сначала выберите файл или укажите ссылку."
+
+msgid "External URL detected. Digital signature reading is only available for local site files."
+msgstr "Указана внешняя ссылка. Чтение ЭЦП доступно только для локальных файлов сайта."
+
+msgid "Reading digital signature from file..."
+msgstr "Чтение ЭЦП из файла..."
+
+msgid "Could not read the local file at this URL."
+msgstr "Не удалось прочитать локальный файл по этой ссылке."
+
+msgid "Server connection error while checking digital signature."
+msgstr "Ошибка соединения с сервером при проверке ЭЦП."
+
+msgid "You do not have sufficient permissions to access the File Manager."
+msgstr "Недостаточно прав для доступа к файловому менеджеру."
+
+msgid "Manage documents, folders, and PDF digital signatures"
+msgstr "Управление документами, папками и проверка ЭЦП PDF"
+
+msgid "Folder not found or not readable."
+msgstr "Папка не найдена или недоступна для чтения."
+
+msgid "Failed to read directory contents."
+msgstr "Не удалось прочитать содержимое директории."
+
+msgid "Please enter a valid and safe folder name."
+msgstr "Введите корректное и безопасное имя папки."
+
+msgid "Current directory is not writable."
+msgstr "Текущая директория недоступна для записи."
+
+msgid "A folder or file with this name already exists."
+msgstr "Папка или файл с таким именем уже существует."
+
+msgid "Failed to create folder. Please check server permissions."
+msgstr "Не удалось создать папку. Проверьте права на сервере."
+
+msgid "Folder created."
+msgstr "Папка создана."
+
+msgid "Directory is not writable."
+msgstr "Директория недоступна для записи файлов."
+
+msgid "No files were uploaded or the server upload_max_filesize limit was exceeded."
+msgstr "Файлы не переданы или превышен лимит upload_max_filesize на сервере."
+
+msgid "%1$s: upload error (code %2$d)."
+msgstr "%1$s: ошибка загрузки (код %2$d)."
+
+msgid "%s: file type is not allowed by security policy."
+msgstr "%s: тип файла не разрешён политикой безопасности."
+
+msgid "%s: invalid temporary upload file."
+msgstr "%s: некорректный временный файл загрузки."
+
+msgid "%s: failed to save file to disk."
+msgstr "%s: не удалось сохранить файл на диск."
+
+msgid "Uploaded files: %d"
+msgstr "Загружено файлов: %d"
+
+msgid "Please specify a valid new name."
+msgstr "Укажите корректное новое имя."
+
+msgid "Source item not found."
+msgstr "Исходный объект не найден."
+
+msgid "Protected system item cannot be renamed."
+msgstr "Системный объект защищён от переименования."
+
+msgid "File extension is not allowed."
+msgstr "Недопустимое расширение файла."
+
+msgid "Folder name is not allowed."
+msgstr "Недопустимое имя папки."
+
+msgid "A folder with this name already exists."
+msgstr "Папка с таким именем уже существует."
+
+msgid "Failed to rename. Please check permissions."
+msgstr "Не удалось переименовать. Проверьте права доступа."
+
+msgid "Renamed successfully."
+msgstr "Переименовано успешно."
+
+msgid "Target folder not found or not writable."
+msgstr "Целевая папка не найдена или недоступна для записи."
+
+msgid "No items selected to move."
+msgstr "Не выбраны объекты для перемещения."
+
+msgid "Filesystem is not writable."
+msgstr "Файловая система недоступна для записи."
+
+msgid "%s: protected system item."
+msgstr "%s: защищённый системный объект."
+
+msgid "%s: cannot move a folder into itself."
+msgstr "%s: нельзя переместить папку внутрь самой себя."
+
+msgid "%s: a folder with this name already exists in the destination."
+msgstr "%s: папка с таким именем уже есть в папке назначения."
+
+msgid "%s: failed to move (check permissions)."
+msgstr "%s: не удалось переместить (проверьте права доступа)."
+
+msgid "Moved items: %d"
+msgstr "Перемещено объектов: %d"
+
+msgid "No items selected to delete."
+msgstr "Не выбраны объекты для удаления."
+
+msgid "%s: permission error."
+msgstr "%s: ошибка прав доступа."
+
+msgid "Deleted items: %d"
+msgstr "Удалено объектов: %d"
+
+msgid "File not found."
+msgstr "Файл не найден."
+
+msgid "JZM Docs for Elementor — Settings"
+msgstr "JZM Docs for Elementor — Настройки"
+
+msgid "Settings have been reset."
+msgstr "Настройки сброшены."
+
+msgid "John Doe"
+msgstr "Иванов И.И."
+
+msgid "Director"
+msgstr "Директор"
+
+msgid "Example School No. 1"
+msgstr "МБОУ СОШ № 1"
+
+msgid "File Manager is not loaded."
+msgstr "Файловый менеджер не загружен."
+
+msgid "Result for \"%s\":"
+msgstr "Результат для файла «%s»:"
+
+msgid "No embedded digital signature was found in %s."
+msgstr "В выбранном файле %s встроенная криптоподпись ЭЦП не обнаружена."
+
+msgid "Reset all global plugin settings to their default values?"
+msgstr "Сбросить все глобальные настройки плагина к значениям по умолчанию?"
+
+msgid "Syncing..."
+msgstr "Синхронизация..."
+
+msgid "Synchronization error."
+msgstr "Ошибка синхронизации."
+
+msgid "On: "
+msgstr "Вкл: "
+
+msgid "Off: "
+msgstr "Выкл: "
+
+msgid "You do not have sufficient permissions to view settings."
+msgstr "Недостаточно прав для просмотра настроек."
+
+msgid "Digitally Signed (Certificate)"
+msgstr "Подписан ЭЦП (сертификат)"
+
+msgid "Applied automatically when a PDF contains a digital signature"
+msgstr "Автоматически ставится при наличии ЭЦП в PDF"
+
+msgid "PDF Document (Unsigned)"
+msgstr "PDF документ (без ЭЦП)"
+
+msgid ".pdf files without an embedded signature"
+msgstr "Файлы .pdf без встроенной подписи"
+
+msgid "Word Document"
+msgstr "Документ Word"
+
+msgid ".doc, .docx, .rtf, .odt files"
+msgstr "Файлы .doc, .docx, .rtf, .odt"
+
+msgid "Excel Spreadsheet"
+msgstr "Таблица Excel"
+
+msgid ".xls, .xlsx, .csv, .ods files"
+msgstr "Файлы .xls, .xlsx, .csv, .ods"
+
+msgid "PowerPoint Presentation"
+msgstr "Презентация PowerPoint"
+
+msgid ".ppt, .pptx, .odp files"
+msgstr "Файлы .ppt, .pptx, .odp"
+
+msgid "Archive"
+msgstr "Архив"
+
+msgid ".zip, .rar, .7z, .tar, .gz files"
+msgstr "Файлы .zip, .rar, .7z, .tar, .gz"
+
+msgid "Other Document"
+msgstr "Прочий документ"
+
+msgid "Any other file extensions"
+msgstr "Любые другие расширения файлов"
+
+msgid "Folded Corner (st-rib)"
+msgstr "С уголком (st-rib)"
+
+msgid "Outline (st-rou)"
+msgstr "Контурный (st-rou)"
+
+msgid "Solid Badge (st-sol)"
+msgstr "Плашка (st-sol)"
+
+msgid "Global settings for the Document List widget, <code>/docs/</code> short links, icons, and automatic PDF digital signature parsing."
+msgstr "Глобальные настройки виджета «Список документов», коротких ссылок <code>/docs/</code>, значков и автопарсинга ЭЦП из PDF."
+
+msgid "Sync /docs/ Short Links"
+msgstr "Синхронизировать короткие ссылки /docs/"
+
+msgid "Back to File Manager"
+msgstr "Назад в Файловый менеджер"
+
+msgid "Reset Settings"
+msgstr "Сбросить настройки"
+
+msgid "Storage, Links & Signatures"
+msgstr "Хранилище, Ссылки и ЭЦП"
+
+msgid "Icons, Colors & Text"
+msgstr "Значки, Цвета и Текст"
+
+msgid "Hover Tooltip"
+msgstr "Всплывающий тултип"
+
+msgid "Local Storage, Transliteration & Short Links"
+msgstr "Локальное хранилище, Транслит и Короткие ссылки"
+
+msgid "Default folder"
+msgstr "Папка по умолчанию"
+
+msgid "Opens automatically when clicking \"Select File\" in Elementor."
+msgstr "Открывается сразу при нажатии «Выбрать файл» в Elementor."
+
+msgid "Filename transliteration"
+msgstr "Транслитерация файлов"
+
+msgid "Yes — transliterate uploaded filenames to lowercase ASCII with underscores"
+msgstr "Да — переводить имена загружаемых файлов в нижний транслит через «_»"
+
+msgid "No — keep original filenames"
+msgstr "Нет — сохранять оригинальное имя файла"
+
+msgid "For example, an uploaded file is stored on disk as <code>order_45.pdf</code> while its original human-readable title is preserved for Elementor."
+msgstr "Например, загруженный файл сохранится на сервере как <code>order_45.pdf</code>, но в поле «Текст» Elementor подставится оригинальное название."
+
+msgid "Yes — use short link %s"
+msgstr "Да — подставлять короткую ссылку %s"
+
+msgid "No — use full path /wp-content/uploads/..."
+msgstr "Нет — подставлять полный путь /wp-content/uploads/..."
+
+msgid "Short links serve files directly without a redirect so the browser URL stays short. Duplicate filenames in different folders automatically receive a <code>_2</code> suffix."
+msgstr "Короткая ссылка открывает файл напрямую без редиректа (URL в адресной строке браузера остаётся коротким). Если в разных папках есть одноимённые файлы, второму автоматически добавится суффикс <code>_2</code>."
+
+msgid "Short link prefix"
+msgstr "Префикс коротких ссылок"
+
+msgid "Auto-fill item title"
+msgstr "Автоподстановка названия"
+
+msgid "Yes — populate the \"Text\" field with the filename without extension"
+msgstr "Да — подставлять имя файла без расширения в поле «Текст»"
+
+msgid "No — leave the \"Text\" field unchanged"
+msgstr "Нет — оставлять поле «Текст» без изменений"
+
+msgid "WordPress Media Library protection"
+msgstr "Защита Медиабиблиотеки WP"
+
+msgid "Enabled — allow only images in the Media Library (upload documents via File Manager)"
+msgstr "Включена — разрешать в Медиатеке только картинки (документы через Файловый менеджер)"
+
+msgid "Disabled — allow all file types in the standard Media Library"
+msgstr "Отключена — разрешать любые файлы в стандартной Медиатеке"
+
+msgid "Protects the database (<code>wp_posts</code> / <code>wp_postmeta</code>) and server CPU from heavy PDF and archive uploads."
+msgstr "Защищает БД (<code>wp_posts</code> / <code>wp_postmeta</code>) и процессор от перегрузки при загрузке тяжёлых PDF и архивов."
+
+msgid "Automatic PDF Digital Signature Parsing (PKCS#7 / X.509)"
+msgstr "Автоматическая подстановка ЭЦП из PDF (PKCS#7 / X.509)"
+
+msgid "Auto-parse PDF signatures"
+msgstr "Автопарсинг ЭЦП из PDF"
+
+msgid "Enabled (extract date, signer name, title, organization, and certificate serial)"
+msgstr "Включен (извлекать дату, ФИО, должность, организацию и сертификат из файла)"
+
+msgid "Disabled"
+msgstr "Отключен"
+
+msgid "Signature string template"
+msgstr "Шаблон строки ЭЦП"
+
+msgid "Available certificate tags (click to insert):"
+msgstr "Доступные теги сертификата (кликните для вставки):"
+
+msgid "Test PDF parser"
+msgstr "Проверка парсера PDF"
+
+msgid "Select a PDF and test signature extraction"
+msgstr "Выбрать PDF и протестировать извлечение ЭЦП"
+
+msgid "Default Document Icons & File-Type Colors"
+msgstr "Набор иконок документов и цветов по умолчанию"
+
+msgid "One-click icon style preset"
+msgstr "Стиль набора в 1 клик"
+
+msgid "Switches the style of all 7 icon types below at once (each type can still be customized individually)."
+msgstr "Переключает стиль всех 7 типов иконок ниже одновременно (вы также можете настроить каждый тип индивидуально)."
+
+msgid "Colors by file type"
+msgstr "Цвета по типам файлов"
+
+msgid "Enabled — each document type uses its own icon color from the table below"
+msgstr "Включены — у каждого типа документа свой цвет значка из таблицы ниже"
+
+msgid "Disabled — use a single uniform icon color for all files"
+msgstr "Отключены — использовать единый цвет значков для всех файлов"
+
+msgid "Uniform icon color"
+msgstr "Единый цвет значков"
+
+msgid "Applied to all icons when individual file-type colors are disabled."
+msgstr "Применяется ко всем значкам, когда отключены индивидуальные цвета по типам файлов."
+
+msgid "File type matrix"
+msgstr "Матрица типов файлов"
+
+msgid "Document Type"
+msgstr "Тип документа"
+
+msgid "Preview"
+msgstr "Вид"
+
+msgid "Default Color"
+msgstr "Цвет по умолчанию"
+
+msgid "General Icon, Image & Link Text Settings"
+msgstr "Общие параметры значков, картинок и текста ссылок"
+
+msgid "Icon size"
+msgstr "Размер значка"
+
+msgid "Gap to text"
+msgstr "Отступ от текста"
+
+msgid "Icon / image position"
+msgstr "Позиция значка / картинки"
+
+msgid "Left of text"
+msgstr "Слева от текста"
+
+msgid "Top (centered)"
+msgstr "Сверху (по центру)"
+
+msgid "Right of text"
+msgstr "Справа от текста"
+
+msgid "Custom image size"
+msgstr "Размер своей картинки в списке"
+
+msgid "Used by default when an item is set to \"Image\" instead of \"Icon\"."
+msgstr "Применяется по умолчанию, если в пункте списка пользователь выбрал режим «Изображение» вместо значка."
+
+msgid "Link text color"
+msgstr "Цвет текста ссылки"
+
+msgid "Link text hover color"
+msgstr "Цвет текста при наведении"
+
+msgid "List Layout & Separator"
+msgstr "Параметры списка и Разделитель"
+
+msgid "Item alignment"
+msgstr "Выравнивание элементов"
+
+msgid "Spacing between items"
+msgstr "Расстояние между строками"
+
+msgid "Enable separator"
+msgstr "Включить разделитель"
+
+msgid "Line style"
+msgstr "Стиль линии"
+
+msgid "Line width"
+msgstr "Толщина линии"
+
+msgid "Line color"
+msgstr "Цвет линии"
+
+msgid "Spacing above line"
+msgstr "Отступ до линии"
+
+msgid "Tooltip Appearance & Default Text"
+msgstr "Оформление и текст всплывающей подсказки (Тултип)"
+
+msgid "Show tooltip"
+msgstr "Показывать тултип"
+
+msgid "Tooltip for unsigned files"
+msgstr "Тултип для файлов без ЭЦП"
+
+msgid "Shown when hovering over an icon or image if the file has no digital signature (supports the <code>{number}</code> placeholder)."
+msgstr "Отображается при наведении на значок или картинку, если у файла нет ЭЦП (доступен макрос <code>{number}</code> для порядкового номера)."
+
+msgid "Maximum width"
+msgstr "Максимальная ширина"
+
+msgid "Wrap long lines"
+msgstr "Перенос длинных строк"
+
+msgid "Yes (wrap words)"
+msgstr "Да (переносить слова)"
+
+msgid "No (single line)"
+msgstr "Нет (в одну строку)"
+
+msgid "Tooltip background color"
+msgstr "Цвет фона тултипа"
+
+msgid "Tooltip text color"
+msgstr "Цвет текста тултипа"
+
+msgid "Font size"
+msgstr "Размер шрифта"
+
+msgid "Border radius"
+msgstr "Скругление углов"
+
+msgid "Padding"
+msgstr "Внутренние отступы"
+
+msgid "Shadow"
+msgstr "Тень"
+
+msgid "Bottom arrow"
+msgstr "Стрелка снизу"
+
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+msgid "Interactive Live Preview"
+msgstr "Интерактивное Live-превью"
+
+msgid "Hover an icon"
+msgstr "Наведите на значок"
+
+msgid "1. Signed document tooltip:"
+msgstr "1. Тултип документа с ЭЦП:"
+
+msgid "2. Unsigned file tooltip:"
+msgstr "2. Тултип обычного файла (без ЭЦП):"
+
+msgid "Electronic Information Environment Policy (Signed)"
+msgstr "Положение об электронной информационно-образовательной среде (с ЭЦП)"
+
+msgid "Academic Calendar 2026–2027 (.pdf)"
+msgstr "Календарный учебный график на 2026–2027 учебный год (.pdf)"
+
+msgid "Application Form & Details (.docx)"
+msgstr "Анкетные данные и форма заявки (.docx)"

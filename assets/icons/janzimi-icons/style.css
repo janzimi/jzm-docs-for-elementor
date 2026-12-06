@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'janzimi-icons';
+  src:  url('fonts/janzimi-icons.eot?umqeal');
+  src:  url('fonts/janzimi-icons.eot?umqeal#iefix') format('embedded-opentype'),
+    url('fonts/janzimi-icons.ttf?umqeal') format('truetype'),
+    url('fonts/janzimi-icons.woff?umqeal') format('woff'),
+    url('fonts/janzimi-icons.svg?umqeal#janzimi-icons') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.jzm-icon,
+[class^="jzm-icon-"],
+[class*=" jzm-icon-"] {
+  font-family: 'janzimi-icons' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.jzm-icon-cert-st-rou:before {
+  content: "\e900";
+}
+.jzm-icon-doc-st-rou:before {
+  content: "\e901";
+}
+.jzm-icon-file-st-rou:before {
+  content: "\e902";
+}
+.jzm-icon-pdf-st-rou:before {
+  content: "\e903";
+}
+.jzm-icon-ppt-st-rou:before {
+  content: "\e904";
+}
+.jzm-icon-xls-st-rou:before {
+  content: "\e905";
+}
+.jzm-icon-zip-st-rou:before {
+  content: "\e906";
+}
+.jzm-icon-cert-st-sol:before {
+  content: "\e907";
+}
+.jzm-icon-doc-st-sol:before {
+  content: "\e908";
+}
+.jzm-icon-file-st-sol:before {
+  content: "\e909";
+}
+.jzm-icon-pdf-st-sol:before {
+  content: "\e90a";
+}
+.jzm-icon-ppt-st-sol:before {
+  content: "\e90b";
+}
+.jzm-icon-xls-st-sol:before {
+  content: "\e90c";
+}
+.jzm-icon-zip-st-sol:before {
+  content: "\e90d";
+}
+.jzm-icon-cert-st-rib:before {
+  content: "\e90e";
+}
+.jzm-icon-doc-st-rib:before {
+  content: "\e90f";
+}
+.jzm-icon-file-st-rib:before {
+  content: "\e910";
+}
+.jzm-icon-pdf-st-rib:before {
+  content: "\e911";
+}
+.jzm-icon-ppt-st-rib:before {
+  content: "\e912";
+}
+.jzm-icon-xls-st-rib:before {
+  content: "\e913";
+}
+.jzm-icon-zip-st-rib:before {
+  content: "\e914";
+}

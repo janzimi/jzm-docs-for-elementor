@@ -1,0 +1,1003 @@
+/* Базовый контейнер и переменные */
+.jzmdocs-fm-admin-wrap,
+.jzmdocs-fm-modal-backdrop,
+.jzmdocs-fm-standalone-container {
+    --jzmdocs-primary: #2563eb;
+    --jzmdocs-primary-hover: #1d4ed8;
+    --jzmdocs-bg: #ffffff;
+    --jzmdocs-surface: #f8fafc;
+    --jzmdocs-border: #e2e8f0;
+    --jzmdocs-text: #1e293b;
+    --jzmdocs-muted: #64748b;
+    --jzmdocs-danger: #dc2626;
+    --jzmdocs-success: #16a34a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--jzmdocs-text);
+    box-sizing: border-box;
+}
+
+.jzmdocs-fm-admin-wrap *,
+.jzmdocs-fm-modal-backdrop *,
+.jzmdocs-fm-standalone-container * {
+    box-sizing: border-box;
+}
+
+/* Шапка страницы в админке */
+.jzmdocs-fm-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 12px 0 16px;
+}
+.jzmdocs-fm-page-header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.jzmdocs-fm-page-header h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 23px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.jzmdocs-fm-version-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+.jzmdocs-fm-subtitle {
+    color: #64748b;
+    font-size: 13px;
+}
+.jzmdocs-fm-page-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Полноэкранный контейнер в админке */
+.jzmdocs-fm-standalone-container .jzmdocs-fm-window {
+    position: relative;
+    height: calc(100vh - 140px);
+    min-height: 540px;
+    background: var(--jzmdocs-bg);
+    border: 1px solid var(--jzmdocs-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Модальное окно поверх Elementor / Настроек */
+.jzmdocs-fm-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999990;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.jzmdocs-fm-modal-backdrop .jzmdocs-fm-window {
+    position: relative;
+    width: 100%;
+    max-width: 1140px;
+    height: 82vh;
+    min-height: 500px;
+    background: var(--jzmdocs-bg);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: jzmdocsFmZoomIn 0.16s ease-out;
+}
+
+@keyframes jzmdocsFmZoomIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Верхняя шапка модалки */
+.jzmdocs-fm-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #0f172a;
+    color: #fff;
+}
+.jzmdocs-fm-modal-title {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.jzmdocs-fm-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+.jzmdocs-fm-close-btn:hover {
+    background: rgba(239, 68, 68, 0.85);
+}
+
+/* Панель инструментов (Toolbar) */
+.jzmdocs-fm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--jzmdocs-surface);
+    border-bottom: 1px solid var(--jzmdocs-border);
+}
+
+.jzmdocs-fm-toolbar-left,
+.jzmdocs-fm-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.jzmdocs-fm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--jzmdocs-text);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+}
+.jzmdocs-fm-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: var(--jzmdocs-text);
+}
+.jzmdocs-fm-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.jzmdocs-fm-btn-primary {
+    background: var(--jzmdocs-primary);
+    border-color: var(--jzmdocs-primary);
+    color: #fff !important;
+}
+.jzmdocs-fm-btn-primary:hover {
+    background: var(--jzmdocs-primary-hover);
+    border-color: var(--jzmdocs-primary-hover);
+}
+
+.jzmdocs-fm-btn-danger {
+    color: var(--jzmdocs-danger);
+    border-color: #fecaca;
+}
+.jzmdocs-fm-btn-danger:hover {
+    background: #fef2f2;
+    border-color: var(--jzmdocs-danger);
+    color: var(--jzmdocs-danger);
+}
+
+/* Поиск */
+.jzmdocs-fm-search-wrap {
+    position: relative;
+}
+.jzmdocs-fm-search-input {
+    padding: 6px 10px 6px 30px !important;
+    font-size: 13px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 7px !important;
+    width: 210px;
+    background: #fff !important;
+    color: var(--jzmdocs-text) !important;
+    min-height: 32px !important;
+}
+.jzmdocs-fm-search-wrap .dashicons {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* Строка Хлебных крошек */
+.jzmdocs-fm-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--jzmdocs-border);
+    font-size: 13px;
+}
+.jzmdocs-fm-crumb {
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--jzmdocs-muted);
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+}
+.jzmdocs-fm-crumb:hover {
+    background: #eff6ff;
+    color: var(--jzmdocs-primary);
+}
+.jzmdocs-fm-crumb.active {
+    color: var(--jzmdocs-text);
+    font-weight: 600;
+    background: #f1f5f9;
+    cursor: default;
+}
+.jzmdocs-fm-crumb-sep {
+    color: #cbd5e1;
+    user-select: none;
+}
+
+/* Основная рабочая область (Список + Правая панель свойств) */
+.jzmdocs-fm-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+}
+
+.jzmdocs-fm-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    position: relative;
+    background: #fff;
+}
+
+/* Оверлей Drag & Drop загрузки */
+.jzmdocs-fm-dropzone-overlay {
+    position: absolute;
+    inset: 12px;
+    background: rgba(37, 99, 235, 0.08);
+    border: 2px dashed var(--jzmdocs-primary);
+    border-radius: 12px;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--jzmdocs-primary);
+    font-size: 16px;
+    font-weight: 600;
+    pointer-events: none;
+}
+.jzmdocs-fm-body.drag-over .jzmdocs-fm-dropzone-overlay {
+    display: flex;
+}
+
+/* Полоса прогресса загрузки */
+.jzmdocs-fm-upload-bar {
+    display: none;
+    padding: 8px 16px;
+    background: #eff6ff;
+    border-bottom: 1px solid #bfdbfe;
+    font-size: 12px;
+    color: #1e40af;
+    align-items: center;
+    gap: 12px;
+}
+.jzmdocs-fm-upload-bar.active {
+    display: flex;
+}
+.jzmdocs-fm-progress-track {
+    flex: 1;
+    height: 6px;
+    background: #dbeafe;
+    border-radius: 99px;
+    overflow: hidden;
+}
+.jzmdocs-fm-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--jzmdocs-primary);
+    transition: width 0.2s ease;
+}
+
+/* Сетка файлов (Grid View) */
+.jzmdocs-fm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 12px;
+}
+
+.jzmdocs-fm-entry {
+    border: 1px solid var(--jzmdocs-border);
+    border-radius: 9px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.14s ease;
+    background: #fff;
+    position: relative;
+}
+.jzmdocs-fm-entry:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
+.jzmdocs-fm-entry.selected {
+    border-color: var(--jzmdocs-primary);
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.jzmdocs-fm-thumb {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.jzmdocs-fm-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.jzmdocs-fm-thumb .dashicons {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+}
+.jzmdocs-fm-icon-dir { color: #f59e0b; }
+.jzmdocs-fm-icon-pdf { color: #ef4444; }
+.jzmdocs-fm-icon-doc { color: #2563eb; }
+.jzmdocs-fm-icon-xls { color: #16a34a; }
+.jzmdocs-fm-icon-zip { color: #7c3aed; }
+.jzmdocs-fm-icon-file { color: #64748b; }
+
+.jzmdocs-fm-entry-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+.jzmdocs-fm-entry-meta {
+    font-size: 11px;
+    color: var(--jzmdocs-muted);
+    margin-top: 4px;
+}
+
+/* Табличный вид (List View) */
+.jzmdocs-fm-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.jzmdocs-fm-list-view .jzmdocs-fm-entry {
+    flex-direction: row;
+    text-align: left;
+    padding: 7px 12px;
+    gap: 12px;
+}
+.jzmdocs-fm-list-view .jzmdocs-fm-thumb {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+.jzmdocs-fm-list-view .jzmdocs-fm-thumb .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+.jzmdocs-fm-list-view .jzmdocs-fm-entry-name {
+    flex: 1;
+    -webkit-line-clamp: 1;
+}
+.jzmdocs-fm-list-view .jzmdocs-fm-entry-meta {
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+/* Правая панель инспектора файла и ЭЦП */
+.jzmdocs-fm-sidebar {
+    width: 310px;
+    flex-shrink: 0;
+    background: var(--jzmdocs-surface);
+    border-left: 1px solid var(--jzmdocs-border);
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.jzmdocs-fm-sidebar-head {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--jzmdocs-border);
+    position: relative;
+    z-index: 5;
+}
+
+.jzmdocs-fm-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.jzmdocs-fm-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--jzmdocs-text);
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.jzmdocs-fm-icon-btn:hover,
+.jzmdocs-fm-icon-btn:focus-visible {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: var(--jzmdocs-text);
+    outline: none;
+}
+
+.jzmdocs-fm-icon-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
+}
+
+.jzmdocs-fm-icon-btn-primary {
+    background: var(--jzmdocs-primary);
+    border-color: var(--jzmdocs-primary);
+    color: #ffffff !important;
+}
+
+.jzmdocs-fm-icon-btn-primary:hover,
+.jzmdocs-fm-icon-btn-primary:focus-visible {
+    background: var(--jzmdocs-primary-hover);
+    border-color: var(--jzmdocs-primary-hover);
+    color: #ffffff !important;
+}
+
+.jzmdocs-fm-icon-btn-danger {
+    color: var(--jzmdocs-danger);
+    border-color: #fecaca;
+}
+
+.jzmdocs-fm-icon-btn-danger:hover,
+.jzmdocs-fm-icon-btn-danger:focus-visible {
+    background: #fef2f2;
+    border-color: var(--jzmdocs-danger);
+    color: var(--jzmdocs-danger);
+}
+
+.jzmdocs-fm-actions-row .jzmdocs-fm-act-delete {
+    margin-left: auto;
+}
+
+.jzmdocs-fm-icon-btn.is-copied {
+    border-color: var(--jzmdocs-success);
+    background: #f0fdf4;
+    color: var(--jzmdocs-success);
+}
+
+.jzmdocs-fm-icon-btn[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-2px);
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    z-index: 40;
+}
+
+.jzmdocs-fm-icon-btn[data-tooltip]:first-child::after {
+    left: 0;
+    transform: translateY(-2px);
+}
+
+.jzmdocs-fm-icon-btn[data-tooltip]:last-child::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-2px);
+}
+
+.jzmdocs-fm-icon-btn[data-tooltip]:hover::after,
+.jzmdocs-fm-icon-btn[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.jzmdocs-fm-icon-btn[data-tooltip]:first-child:hover::after,
+.jzmdocs-fm-icon-btn[data-tooltip]:first-child:focus-visible::after,
+.jzmdocs-fm-icon-btn[data-tooltip]:last-child:hover::after,
+.jzmdocs-fm-icon-btn[data-tooltip]:last-child:focus-visible::after {
+    transform: translateY(0);
+}
+
+.jzmdocs-fm-sidebar-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.jzmdocs-fm-sidebar-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.jzmdocs-fm-sidebar-empty {
+    color: var(--jzmdocs-muted);
+    font-size: 13px;
+    text-align: center;
+    margin: auto 0;
+    padding: 18px;
+    line-height: 1.5;
+}
+
+.jzmdocs-fm-toast {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    max-width: min(520px, calc(100% - 32px));
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #ffffff;
+    background: #1e293b;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    z-index: 60;
+}
+
+.jzmdocs-fm-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.jzmdocs-fm-toast.is-error {
+    background: #b91c1c;
+}
+
+.jzmdocs-fm-toast.is-success {
+    background: #15803d;
+}
+
+.jzmdocs-fm-info-title {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.jzmdocs-fm-info-row {
+    font-size: 12px;
+    color: var(--jzmdocs-muted);
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+.jzmdocs-fm-info-row strong {
+    color: var(--jzmdocs-text);
+}
+
+/* Карточка ЭЦП сертификата */
+.jzmdocs-fm-sig-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+.jzmdocs-fm-sig-box.has-sig {
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+.jzmdocs-fm-sig-header {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #166534;
+}
+.jzmdocs-fm-sig-box:not(.has-sig) .jzmdocs-fm-sig-header {
+    color: #475569;
+}
+.jzmdocs-fm-sig-text {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #1e293b;
+    word-break: break-word;
+    background: rgba(255,255,255,0.75);
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Подвал (статус-бар) */
+.jzmdocs-fm-footer {
+    padding: 9px 16px;
+    background: var(--jzmdocs-surface);
+    border-top: 1px solid var(--jzmdocs-border);
+    font-size: 12px;
+    color: var(--jzmdocs-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.jzmdocs-fm-empty-folder {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--jzmdocs-muted);
+    font-size: 14px;
+}
+
+@media (max-width: 860px) {
+    .jzmdocs-fm-body {
+        flex-direction: column;
+    }
+    .jzmdocs-fm-sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--jzmdocs-border);
+        max-height: 220px;
+    }
+}
+
+/* Счетчик переходов и индикатор "Не используется в списках" в Списке и Плитке */
+.jzmdocs-fm-entry-meta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.jzmdocs-fm-badge-clicks {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0;
+    background: transparent;
+    color: var(--jzmdocs-muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.jzmdocs-fm-svg-download {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+/* Красный значок неиспользуемого файла (только иконка цвета --jzmdocs-danger без фона и рамки) */
+.jzmdocs-fm-badge-unused,
+.jzmdocs-fm-unused-corner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--jzmdocs-danger);
+    line-height: 1;
+}
+.jzmdocs-fm-badge-unused .dashicons,
+.jzmdocs-fm-unused-corner .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+.jzmdocs-fm-unused-corner {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 2;
+}
+
+/* Кнопка копирования в правом верхнем углу карточек сайдбара */
+.jzmdocs-fm-sig-header {
+    justify-content: space-between;
+}
+.jzmdocs-fm-inline-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+}
+.jzmdocs-fm-inline-copy-btn:hover {
+    border-color: var(--jzmdocs-primary);
+    color: var(--jzmdocs-primary);
+    background: #eff6ff;
+}
+.jzmdocs-fm-inline-copy-btn.is-copied {
+    border-color: var(--jzmdocs-success);
+    background: #f0fdf4;
+    color: var(--jzmdocs-success);
+}
+.jzmdocs-fm-svg-copy {
+    width: 13px;
+    height: 13px;
+    display: block;
+}
+.jzmdocs-fm-inline-copy-btn .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+}
+
+/* Список страниц размещения в сайдбаре */
+.jzmdocs-fm-pages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 130px;
+    overflow-y: auto;
+}
+.jzmdocs-fm-page-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--jzmdocs-primary);
+    text-decoration: none;
+    padding: 4px 6px;
+    background: #f8fafc;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+}
+.jzmdocs-fm-page-link:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: var(--jzmdocs-primary-hover);
+}
+.jzmdocs-fm-page-link .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.jzmdocs-fm-sig-box.is-unused-box {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* Кнопки выбора файла и статус ЭЦП в репитере Elementor (Light / Dark) */
+.jzmdocs-elementor-fm-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    margin: -4px 0 8px;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    text-transform: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-primary {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #ffffff;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-primary:hover,
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-primary:focus-visible {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    outline: none;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-secondary {
+    flex: 0 0 auto;
+    background: var(--e-a-bg-hover, #f1f5f9);
+    color: var(--e-a-color-txt, #334155);
+    border: 1px solid var(--e-a-border-color, #cbd5e1);
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-secondary:hover,
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn-secondary:focus-visible {
+    background: var(--e-a-bg-active, #e2e8f0);
+    border-color: var(--e-a-border-color-bold, #94a3b8);
+    color: var(--e-a-color-txt-accent, #0f172a);
+    outline: none;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.jzmdocs-elementor-fm-actions .jzmdocs-editor-btn.is-loading .dashicons,
+.jzmdocs-fm-pick-status .jzmdocs-spin {
+    animation: jzmdocsEditorSpin 0.9s linear infinite;
+}
+
+@keyframes jzmdocsEditorSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.jzmdocs-fm-pick-status {
+    display: none;
+    font-size: 11.5px;
+    line-height: 1.4;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.jzmdocs-fm-pick-status .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.jzmdocs-fm-pick-status.is-success {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: rgba(22, 163, 74, 0.35);
+    color: var(--e-a-color-txt-accent, #15803d);
+}
+.jzmdocs-fm-pick-status.is-success .dashicons {
+    color: #16a34a;
+}
+
+.jzmdocs-fm-pick-status.is-warning {
+    background: rgba(217, 119, 6, 0.12);
+    border-color: rgba(217, 119, 6, 0.35);
+    color: var(--e-a-color-txt-accent, #b45309);
+}
+.jzmdocs-fm-pick-status.is-warning .dashicons {
+    color: #d97706;
+}
+
+.jzmdocs-fm-pick-status.is-error {
+    background: rgba(220, 38, 38, 0.12);
+    border-color: rgba(220, 38, 38, 0.35);
+    color: var(--e-a-color-txt-accent, #b91c1c);
+}
+.jzmdocs-fm-pick-status.is-error .dashicons {
+    color: #dc2626;
+}
+
+.jzmdocs-fm-pick-status.is-loading,
+.jzmdocs-fm-pick-status.is-info {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: rgba(37, 99, 235, 0.3);
+    color: var(--e-a-color-txt-accent, #1d4ed8);
+}
+.jzmdocs-fm-pick-status.is-loading .dashicons,
+.jzmdocs-fm-pick-status.is-info .dashicons {
+    color: #2563eb;
+}

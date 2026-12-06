@@ -1,0 +1,15 @@
+.git
+.gitattributes
+.gitignore
+.distignore
+.github
+.editorconfig
+.vscode
+.idea
+README.md
+README.en.md
+assets/icons/janzimi-icons/selection.json
+*.zip
+*.log
+.DS_Store
+Thumbs.db

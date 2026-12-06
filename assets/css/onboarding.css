@@ -1,0 +1,186 @@
+.jzmdocs-ob-wrap {
+    max-width: 720px;
+    margin: 28px auto 40px;
+}
+
+.jzmdocs-ob-card {
+    background: #ffffff;
+    border: 1px solid #dcdcde;
+    border-radius: 10px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.jzmdocs-ob-header {
+    border-bottom: 1px solid #f0f0f1;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.jzmdocs-ob-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 99px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+}
+
+.jzmdocs-ob-header h1 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    color: #1d2327;
+}
+
+.jzmdocs-ob-header p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #50575e;
+}
+
+.jzmdocs-ob-field {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.jzmdocs-ob-field:last-of-type {
+    border-bottom: none;
+}
+
+.jzmdocs-ob-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 8px;
+}
+
+.jzmdocs-ob-field input.regular-text {
+    width: 100%;
+    max-width: 420px;
+}
+
+.jzmdocs-ob-field .description {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #646970;
+}
+
+.jzmdocs-ob-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #1d2327;
+    cursor: pointer;
+}
+
+.jzmdocs-ob-check input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+.jzmdocs-ob-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.jzmdocs-ob-inline input.small-text {
+    width: 90px;
+    text-align: center;
+}
+
+.jzmdocs-ob-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .jzmdocs-ob-card {
+        padding: 20px;
+    }
+    .jzmdocs-ob-presets {
+        grid-template-columns: 1fr;
+    }
+}
+
+.jzmdocs-ob-preset {
+    position: relative;
+    cursor: pointer;
+}
+
+.jzmdocs-ob-preset input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.jzmdocs-ob-preset-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jzmdocs-ob-preset:hover .jzmdocs-ob-preset-body {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.jzmdocs-ob-preset input[type="radio"]:checked + .jzmdocs-ob-preset-body {
+    border-color: #2271b1;
+    background: #f0f6fc;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.jzmdocs-ob-preset-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 26px;
+    color: #0284c7;
+    line-height: 1;
+}
+
+.jzmdocs-ob-preset-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.jzmdocs-ob-actions {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.jzmdocs-ob-skip-form {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.jzmdocs-ob-skip-btn {
+    color: #646970 !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.jzmdocs-ob-skip-btn:hover {
+    color: #2271b1 !important;
+    text-decoration: underline;
+}
