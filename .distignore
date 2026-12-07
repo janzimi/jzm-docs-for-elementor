@@ -3,9 +3,11 @@
 .gitignore
 .distignore
 .github
+.wordpress-org
 .editorconfig
 .vscode
 .idea
+languages
 README.md
 README.en.md
 assets/icons/janzimi-icons/selection.json

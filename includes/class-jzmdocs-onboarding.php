@@ -97,28 +97,7 @@ class JZM_Docs_Onboarding {
     }
 
     private function maybe_create_docs_folder( $sanitized_folder ) {
-        $uploads      = wp_upload_dir();
-        $basedir      = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : ( WP_CONTENT_DIR . '/uploads' );
-        $uploads_real = realpath( $basedir );
-        $root_real    = realpath( ABSPATH );
-
-        if ( false === $uploads_real || false === $root_real ) {
-            return;
-        }
-
-        $root_norm    = untrailingslashit( wp_normalize_path( $root_real ) );
-        $uploads_norm = untrailingslashit( wp_normalize_path( $uploads_real ) );
-        $uploads_rel  = ( strpos( $uploads_norm . '/', $root_norm . '/' ) === 0 )
-            ? substr( $uploads_norm, strlen( $root_norm ) + 1 )
-            : 'wp-content/uploads';
-
-        $clean_folder = trim( wp_normalize_path( (string) $sanitized_folder ), '/' );
-        if ( strpos( strtolower( $clean_folder ), strtolower( $uploads_rel ) . '/' ) === 0 ) {
-            $sub_part = substr( $clean_folder, strlen( $uploads_rel ) + 1 );
-            if ( '' !== $sub_part && strpos( $sub_part, '..' ) === false ) {
-                wp_mkdir_p( $uploads_norm . '/' . $sub_part );
-            }
-        }
+        JZM_Docs_Plugin::ensure_uploads_subdir( (string) $sanitized_folder );
     }
 
     public function handle_save() {
@@ -135,7 +114,7 @@ class JZM_Docs_Onboarding {
             $preset = 'rib';
         }
 
-        $merged['default_folder']    = isset( $_POST['default_folder'] ) ? sanitize_text_field( wp_unslash( $_POST['default_folder'] ) ) : 'wp-content/uploads/docs';
+        $merged['default_folder']    = isset( $_POST['default_folder'] ) ? sanitize_text_field( wp_unslash( $_POST['default_folder'] ) ) : JZM_Docs_Plugin::get_default_storage_folder();
         $merged['use_short_links']   = ! empty( $_POST['use_short_links'] ) ? 'yes' : 'no';
         $merged['short_link_prefix'] = isset( $_POST['short_link_prefix'] ) ? sanitize_title( wp_unslash( $_POST['short_link_prefix'] ) ) : 'docs';
         $merged['auto_parse_pdf']    = ! empty( $_POST['auto_parse_pdf'] ) ? 'yes' : 'no';
@@ -182,8 +161,10 @@ class JZM_Docs_Onboarding {
             wp_die( esc_html__( 'You do not have sufficient permissions to configure this plugin.', 'jzm-docs-for-elementor' ) );
         }
 
-        $site_url = untrailingslashit( site_url() );
-        $presets  = array(
+        $site_url       = untrailingslashit( site_url() );
+        $uploads_rel    = JZM_Docs_Plugin::get_uploads_rel_root();
+        $default_folder = JZM_Docs_Plugin::get_default_storage_folder();
+        $presets        = array(
             'rib' => __( 'Folded Corner', 'jzm-docs-for-elementor' ),
             'rou' => __( 'Outline', 'jzm-docs-for-elementor' ),
             'sol' => __( 'Solid Badge', 'jzm-docs-for-elementor' ),
@@ -213,11 +194,15 @@ class JZM_Docs_Onboarding {
 
                     <div class="jzmdocs-ob-field">
                         <label for="jzmdocs_ob_folder" class="jzmdocs-ob-label"><?php esc_html_e( '1. Document storage folder', 'jzm-docs-for-elementor' ); ?></label>
-                        <input type="text" id="jzmdocs_ob_folder" name="default_folder" value="wp-content/uploads/docs" class="regular-text" />
+                        <input type="text" id="jzmdocs_ob_folder" name="default_folder" value="<?php echo esc_attr( $default_folder ); ?>" class="regular-text" />
                         <p class="description">
                             <?php
                             echo wp_kses(
-                                __( 'Must be located inside <code>wp-content/uploads</code>. If the folder does not exist yet, it will be created automatically.', 'jzm-docs-for-elementor' ),
+                                sprintf(
+                                    /* translators: %s: relative uploads directory path */
+                                    __( 'Must be located inside <code>%s</code>. If the folder does not exist yet, it will be created automatically.', 'jzm-docs-for-elementor' ),
+                                    esc_html( $uploads_rel )
+                                ),
                                 array( 'code' => array() )
                             );
                             ?>

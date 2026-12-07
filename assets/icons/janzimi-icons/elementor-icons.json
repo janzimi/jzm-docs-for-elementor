@@ -1,0 +1,7 @@
+{
+  "icons": [
+    "cert-st-rib", "pdf-st-rib", "doc-st-rib", "xls-st-rib", "ppt-st-rib", "zip-st-rib", "file-st-rib",
+    "cert-st-rou", "pdf-st-rou", "doc-st-rou", "xls-st-rou", "ppt-st-rou", "zip-st-rou", "file-st-rou",
+    "cert-st-sol", "pdf-st-sol", "doc-st-sol", "xls-st-sol", "ppt-st-sol", "zip-st-sol", "file-st-sol"
+  ]
+}

@@ -33,31 +33,8 @@ class JZM_Docs_Short_Links {
         delete_transient( 'jzmdocs_dashboard_stats' );
     }
 
-    private static function get_root_path() {
-        $real = realpath( ABSPATH );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : ABSPATH ) );
-    }
-
-    private static function get_uploads_root_path() {
-        $uploads = wp_upload_dir();
-        $basedir = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : ( WP_CONTENT_DIR . '/uploads' );
-        $real    = realpath( $basedir );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : $basedir ) );
-    }
-
     private static function get_uploads_rel_root() {
-        $root         = self::get_root_path();
-        $uploads_root = self::get_uploads_root_path();
-        if ( strpos( $uploads_root . '/', $root . '/' ) === 0 ) {
-            return substr( $uploads_root, strlen( $root ) + 1 );
-        }
-        return 'wp-content/uploads';
-    }
-
-    private static function is_inside_uploads_abs( $abs_path ) {
-        $uploads_root = self::get_uploads_root_path();
-        $norm         = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
-        return ( $norm === $uploads_root || strpos( $norm . '/', $uploads_root . '/' ) === 0 );
+        return JZM_Docs_Plugin::get_uploads_rel_root();
     }
 
     private static function utf8_basename( $path ) {
@@ -204,9 +181,8 @@ class JZM_Docs_Short_Links {
         if ( '' === $rel_path || ! self::is_inside_default_folder( $rel_path ) ) {
             return;
         }
-        $root     = self::get_root_path();
-        $abs_file = realpath( $root . '/' . $rel_path );
-        if ( false === $abs_file || ! is_file( $abs_file ) || ! self::is_inside_uploads_abs( $abs_file ) ) {
+        $abs_file = JZM_Docs_Plugin::resolve_uploads_path( $rel_path, true );
+        if ( false === $abs_file || ! is_file( $abs_file ) ) {
             return;
         }
         $ip        = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0.0.0.0';
@@ -445,12 +421,11 @@ class JZM_Docs_Short_Links {
         }
 
         $candidate = $name_part . $ext_part;
-        $root      = self::get_root_path();
         $index     = 2;
 
         while ( isset( $map[ $candidate ] ) && $map[ $candidate ] !== $rel_path ) {
-            $other_abs = $root . '/' . $map[ $candidate ];
-            if ( ! file_exists( $other_abs ) ) {
+            $other_abs = JZM_Docs_Plugin::resolve_uploads_path( (string) $map[ $candidate ], true );
+            if ( false === $other_abs || ! is_file( $other_abs ) ) {
                 break;
             }
             $candidate = $name_part . '_' . $index . $ext_part;
@@ -466,11 +441,11 @@ class JZM_Docs_Short_Links {
     public static function get_short_url( $rel_path ) {
         $rel_path = trim( wp_normalize_path( (string) $rel_path ), '/' );
         if ( ! self::is_inside_default_folder( $rel_path ) ) {
-            return site_url( '/' . ltrim( $rel_path, '/' ) );
+            return JZM_Docs_Plugin::build_uploads_url( $rel_path );
         }
         $slug = self::register_or_get_slug( $rel_path );
         if ( '' === $slug ) {
-            return site_url( '/' . ltrim( $rel_path, '/' ) );
+            return JZM_Docs_Plugin::build_uploads_url( $rel_path );
         }
         $settings = JZM_Docs_Plugin::get_settings();
         $prefix   = trim( (string) ( $settings['short_link_prefix'] ?? 'docs' ), '/' );
@@ -526,8 +501,9 @@ class JZM_Docs_Short_Links {
             self::save_map( $map );
         }
 
-        $root = self::get_root_path();
-        if ( is_file( $root . '/' . $new_rel ) && ! $is_same_filename ) {
+        $new_abs     = JZM_Docs_Plugin::resolve_uploads_path( $new_rel, true );
+        $is_new_file = ( false !== $new_abs && is_file( $new_abs ) );
+        if ( $is_new_file && ! $is_same_filename ) {
             $old_aliases = array_keys( $map, $new_rel, true );
             foreach ( $old_aliases as $alias_slug ) {
                 unset( $map[ $alias_slug ] );
@@ -543,7 +519,7 @@ class JZM_Docs_Short_Links {
                 $map[ $new_slug ] = $new_rel;
                 self::save_map( $map );
             }
-        } elseif ( is_file( $root . '/' . $new_rel ) && ! $exact_found ) {
+        } elseif ( $is_new_file && ! $exact_found ) {
             self::register_or_get_slug( $new_rel );
         }
 
@@ -724,14 +700,13 @@ class JZM_Docs_Short_Links {
         }
 
         $map       = self::get_map();
-        $root      = self::get_root_path();
         $abs_file  = false;
         $rel_found = '';
 
         if ( isset( $map[ $slug ] ) ) {
-            $candidate = realpath( $root . '/' . ltrim( (string) $map[ $slug ], '/' ) );
-            if ( false !== $candidate && is_file( $candidate ) && self::is_inside_uploads_abs( $candidate ) ) {
-                $abs_file  = wp_normalize_path( $candidate );
+            $candidate = JZM_Docs_Plugin::resolve_uploads_path( (string) $map[ $slug ], true );
+            if ( false !== $candidate && is_file( $candidate ) ) {
+                $abs_file  = $candidate;
                 $rel_found = (string) $map[ $slug ];
             }
         }
@@ -739,10 +714,10 @@ class JZM_Docs_Short_Links {
         if ( false === $abs_file ) {
             $uploads_rel      = self::get_uploads_rel_root();
             $def_folder       = trim( wp_normalize_path( (string) ( $settings['default_folder'] ?? $uploads_rel ) ), '/' );
-            $direct_candidate = realpath( $root . '/' . $def_folder . '/' . $slug );
-            if ( false !== $direct_candidate && is_file( $direct_candidate ) && self::is_inside_uploads_abs( $direct_candidate ) ) {
-                $abs_file  = wp_normalize_path( $direct_candidate );
-                $rel_found = substr( $abs_file, strlen( $root ) + 1 );
+            $direct_candidate = JZM_Docs_Plugin::resolve_uploads_path( $def_folder . '/' . $slug, true );
+            if ( false !== $direct_candidate && is_file( $direct_candidate ) ) {
+                $abs_file  = $direct_candidate;
+                $rel_found = JZM_Docs_Plugin::to_uploads_rel_path( $abs_file );
             }
         }
 
@@ -852,15 +827,14 @@ class JZM_Docs_Short_Links {
         }
 
         $rel_path = isset( $_POST['path'] ) ? trim( wp_normalize_path( sanitize_text_field( wp_unslash( $_POST['path'] ) ) ), '/' ) : '';
-        $root     = self::get_root_path();
-        $abs_old  = realpath( $root . '/' . $rel_path );
+        $abs_old  = JZM_Docs_Plugin::resolve_uploads_path( $rel_path, true );
 
-        if ( false === $abs_old || ! is_file( $abs_old ) || ! self::is_inside_uploads_abs( $abs_old ) ) {
+        if ( false === $abs_old || ! is_file( $abs_old ) ) {
             wp_send_json_error( array( 'message' => __( 'File not found or outside the uploads directory.', 'jzm-docs-for-elementor' ) ), 403 );
         }
 
-        $abs_old_norm = wp_normalize_path( $abs_old );
-        $rel_path     = substr( $abs_old_norm, strlen( $root ) + 1 );
+        $abs_old_norm = $abs_old;
+        $rel_path     = JZM_Docs_Plugin::to_uploads_rel_path( $abs_old_norm );
         $old_name     = self::utf8_basename( $abs_old_norm );
 
         if ( ! self::is_allowed_filename( $old_name ) ) {
@@ -899,7 +873,7 @@ class JZM_Docs_Short_Links {
             wp_send_json_error( array( 'message' => __( 'Failed to rename the file.', 'jzm-docs-for-elementor' ) ) );
         }
 
-        $new_rel = substr( wp_normalize_path( $abs_new ), strlen( $root ) + 1 );
+        $new_rel = JZM_Docs_Plugin::to_uploads_rel_path( $abs_new );
         self::sync_on_rename( $rel_path, $new_rel );
 
         wp_send_json_success( array(
@@ -919,17 +893,16 @@ class JZM_Docs_Short_Links {
             wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'jzm-docs-for-elementor' ) ), 403 );
         }
 
-        $root        = self::get_root_path();
         $uploads_rel = self::get_uploads_rel_root();
         $settings    = JZM_Docs_Plugin::get_settings();
         $def_dir     = trim( wp_normalize_path( (string) ( $settings['default_folder'] ?? $uploads_rel ) ), '/' );
-        $def_abs     = realpath( $root . '/' . $def_dir );
+        $def_abs     = JZM_Docs_Plugin::resolve_uploads_path( $def_dir, true );
 
-        $sig_index    = self::get_sig_index_map();
-        $seen_pdfs    = array();
-        $sig_changed  = false;
+        $sig_index   = self::get_sig_index_map();
+        $seen_pdfs   = array();
+        $sig_changed = false;
 
-        if ( false !== $def_abs && is_dir( $def_abs ) && self::is_inside_uploads_abs( $def_abs ) ) {
+        if ( false !== $def_abs && is_dir( $def_abs ) ) {
             try {
                 $dir_iter = new RecursiveDirectoryIterator( $def_abs, FilesystemIterator::SKIP_DOTS );
                 $iterator = new RecursiveIteratorIterator( $dir_iter, RecursiveIteratorIterator::SELF_FIRST );
@@ -938,8 +911,8 @@ class JZM_Docs_Short_Links {
                         $fname = $file_info->getFilename();
                         if ( self::is_allowed_filename( $fname ) ) {
                             $full_norm = wp_normalize_path( $file_info->getPathname() );
-                            if ( self::is_inside_uploads_abs( $full_norm ) && strpos( $full_norm, $root . '/' ) === 0 ) {
-                                $rel_item = substr( $full_norm, strlen( $root ) + 1 );
+                            $rel_item  = JZM_Docs_Plugin::to_uploads_rel_path( $full_norm );
+                            if ( '' !== $rel_item ) {
                                 self::register_or_get_slug( $rel_item );
                                 if ( 'pdf' === strtolower( (string) pathinfo( $fname, PATHINFO_EXTENSION ) ) && class_exists( 'JZM_Docs_PDF_Sig_Parser' ) ) {
                                     $seen_pdfs[ $rel_item ] = true;
@@ -976,8 +949,8 @@ class JZM_Docs_Short_Links {
         $changed = false;
 
         foreach ( $map as $slug => $rel_path ) {
-            $abs = realpath( $root . '/' . ltrim( (string) $rel_path, '/' ) );
-            if ( false !== $abs && is_file( $abs ) && self::is_inside_uploads_abs( $abs ) && self::is_allowed_filename( self::utf8_basename( $abs ) ) ) {
+            $abs = JZM_Docs_Plugin::resolve_uploads_path( (string) $rel_path, true );
+            if ( false !== $abs && is_file( $abs ) && self::is_allowed_filename( self::utf8_basename( $abs ) ) ) {
                 $synced++;
             } else {
                 unset( $map[ $slug ] );

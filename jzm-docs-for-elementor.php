@@ -11,7 +11,6 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: jzm-docs-for-elementor
- * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -49,6 +48,200 @@ class JZM_Docs_Plugin {
 
     public static function clear_settings_cache() {
         self::$cached_settings = null;
+    }
+
+    public static function get_uploads_basedir() {
+        $uploads = wp_upload_dir();
+        $basedir = isset( $uploads['basedir'] ) ? (string) $uploads['basedir'] : '';
+        if ( '' === $basedir ) {
+            return '';
+        }
+        $real = realpath( $basedir );
+        return untrailingslashit( wp_normalize_path( false !== $real ? $real : $basedir ) );
+    }
+
+    public static function get_uploads_baseurl() {
+        $uploads = wp_upload_dir();
+        return isset( $uploads['baseurl'] ) ? untrailingslashit( (string) $uploads['baseurl'] ) : '';
+    }
+
+    public static function get_uploads_rel_root() {
+        $baseurl      = self::get_uploads_baseurl();
+        $url_path_raw = wp_parse_url( $baseurl, PHP_URL_PATH );
+        $url_path     = is_string( $url_path_raw ) ? trim( $url_path_raw, '/' ) : '';
+
+        $site_path_raw = wp_parse_url( site_url(), PHP_URL_PATH );
+        $site_path     = is_string( $site_path_raw ) ? trim( $site_path_raw, '/' ) : '';
+
+        if ( '' !== $site_path && strpos( $url_path, $site_path . '/' ) === 0 ) {
+            $url_path = substr( $url_path, strlen( $site_path ) + 1 );
+        }
+
+        if ( '' !== $url_path ) {
+            return $url_path;
+        }
+
+        $basedir = self::get_uploads_basedir();
+        return '' !== $basedir ? basename( $basedir ) : 'uploads';
+    }
+
+    public static function get_default_storage_folder() {
+        return self::get_uploads_rel_root() . '/jzm-docs-for-elementor';
+    }
+
+    public static function is_inside_uploads_abs( $abs_path ) {
+        $uploads_root = self::get_uploads_basedir();
+        if ( '' === $uploads_root ) {
+            return false;
+        }
+        $norm = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
+        return ( $norm === $uploads_root || strpos( $norm . '/', $uploads_root . '/' ) === 0 );
+    }
+
+    public static function resolve_uploads_path( $rel_path, $must_exist = true ) {
+        $uploads_root = self::get_uploads_basedir();
+        $uploads_rel  = self::get_uploads_rel_root();
+        if ( '' === $uploads_root || '' === $uploads_rel ) {
+            return false;
+        }
+
+        $rel_path = str_replace( "\0", '', (string) $rel_path );
+        $rel_path = trim( wp_normalize_path( $rel_path ), '/' );
+
+        $parts      = explode( '/', $rel_path );
+        $safe_parts = array();
+        foreach ( $parts as $part ) {
+            if ( '' === $part || '.' === $part ) {
+                continue;
+            }
+            if ( '..' === $part ) {
+                array_pop( $safe_parts );
+            } else {
+                $safe_parts[] = $part;
+            }
+        }
+
+        $clean_rel = implode( '/', $safe_parts );
+        $lower_rel = strtolower( $clean_rel );
+        $lower_up  = strtolower( $uploads_rel );
+
+        if ( $lower_rel === $lower_up ) {
+            $candidate = $uploads_root;
+        } elseif ( strpos( $lower_rel, $lower_up . '/' ) === 0 ) {
+            $sub_rel   = substr( $clean_rel, strlen( $uploads_rel ) + 1 );
+            $candidate = $uploads_root . '/' . $sub_rel;
+        } else {
+            return false;
+        }
+
+        if ( $must_exist ) {
+            $real = realpath( $candidate );
+            if ( false === $real ) {
+                return false;
+            }
+            $real_norm = untrailingslashit( wp_normalize_path( $real ) );
+            return self::is_inside_uploads_abs( $real_norm ) ? $real_norm : false;
+        }
+
+        $parent_real = realpath( dirname( $candidate ) );
+        if ( false === $parent_real ) {
+            return false;
+        }
+        $parent_norm = untrailingslashit( wp_normalize_path( $parent_real ) );
+        if ( ! self::is_inside_uploads_abs( $parent_norm ) ) {
+            return false;
+        }
+        $pos  = strrpos( $candidate, '/' );
+        $base = ( false === $pos ) ? $candidate : substr( $candidate, $pos + 1 );
+        return $parent_norm . '/' . $base;
+    }
+
+    public static function to_uploads_rel_path( $abs_path ) {
+        $uploads_root = self::get_uploads_basedir();
+        $uploads_rel  = self::get_uploads_rel_root();
+        if ( '' === $uploads_root || '' === $uploads_rel ) {
+            return '';
+        }
+        $norm = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
+        if ( $norm === $uploads_root ) {
+            return $uploads_rel;
+        }
+        if ( strpos( $norm, $uploads_root . '/' ) === 0 ) {
+            return $uploads_rel . '/' . substr( $norm, strlen( $uploads_root ) + 1 );
+        }
+        return '';
+    }
+
+    public static function ensure_uploads_subdir( $rel_path ) {
+        $uploads_root = self::get_uploads_basedir();
+        $uploads_rel  = self::get_uploads_rel_root();
+        if ( '' === $uploads_root || '' === $uploads_rel ) {
+            return false;
+        }
+
+        $rel_path   = str_replace( "\0", '', (string) $rel_path );
+        $rel_path   = trim( wp_normalize_path( $rel_path ), '/' );
+        $safe_parts = array();
+
+        foreach ( explode( '/', $rel_path ) as $part ) {
+            if ( '' === $part || '.' === $part || '..' === $part ) {
+                continue;
+            }
+            $safe_parts[] = $part;
+        }
+
+        $clean_rel = implode( '/', $safe_parts );
+        $lower_rel = strtolower( $clean_rel );
+        $lower_up  = strtolower( $uploads_rel );
+
+        if ( $lower_rel === $lower_up ) {
+            return $uploads_root;
+        }
+
+        if ( strpos( $lower_rel, $lower_up . '/' ) !== 0 ) {
+            return false;
+        }
+
+        $sub_rel = substr( $clean_rel, strlen( $uploads_rel ) + 1 );
+        if ( '' === $sub_rel ) {
+            return $uploads_root;
+        }
+
+        $target_dir = $uploads_root . '/' . $sub_rel;
+        if ( ! is_dir( $target_dir ) ) {
+            wp_mkdir_p( $target_dir );
+        }
+
+        $real = realpath( $target_dir );
+        if ( false === $real || ! is_dir( $real ) ) {
+            return false;
+        }
+
+        $real_norm = untrailingslashit( wp_normalize_path( $real ) );
+        return self::is_inside_uploads_abs( $real_norm ) ? $real_norm : false;
+    }
+
+    public static function build_uploads_url( $rel_path ) {
+        $rel_path    = trim( wp_normalize_path( (string) $rel_path ), '/' );
+        $uploads_rel = self::get_uploads_rel_root();
+        $baseurl     = self::get_uploads_baseurl();
+
+        if ( '' !== $baseurl && '' !== $uploads_rel ) {
+            if ( strtolower( $rel_path ) === strtolower( $uploads_rel ) ) {
+                return $baseurl . '/';
+            }
+            if ( strpos( strtolower( $rel_path ), strtolower( $uploads_rel ) . '/' ) === 0 ) {
+                $sub      = substr( $rel_path, strlen( $uploads_rel ) + 1 );
+                $segments = array_map( 'rawurlencode', explode( '/', $sub ) );
+                return $baseurl . '/' . implode( '/', $segments );
+            }
+        }
+
+        if ( '' === $rel_path ) {
+            return site_url( '/' );
+        }
+        $segments = array_map( 'rawurlencode', explode( '/', $rel_path ) );
+        return site_url( '/' . implode( '/', $segments ) );
     }
 
     public function maybe_disable_pdf_thumbnails( $sizes ) {
@@ -423,7 +616,7 @@ class JZM_Docs_Plugin {
             : 'Document';
 
         return array(
-            'default_folder'             => 'wp-content/uploads',
+            'default_folder'             => self::get_default_storage_folder(),
             'auto_translit'              => 'yes',
             'use_short_links'            => 'yes',
             'short_link_prefix'          => 'docs',

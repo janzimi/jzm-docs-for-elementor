@@ -79,7 +79,7 @@ No. Media Library protection is disabled by default on new installations and can
 == Changelog ==
 
 = 3.2.0 =
-* Full internationalization (i18n) with English default strings and complete Russian (`ru_RU`) translation.
+* Full internationalization (i18n) ready for WordPress.org language packs (`translate.wordpress.org`).
 * Added `uninstall.php` for clean removal of plugin options and transients (including multisite).
 * Added `DONOTCACHEPAGE` header guard for full-page cache compatibility on `/docs/` short links.
 * Hardened code for WordPress.org Plugin Check (PCP) and PHP 8.5 compliance.
@@ -98,4 +98,4 @@ No. Media Library protection is disabled by default on new installations and can
 == Upgrade Notice ==
 
 = 3.2.0 =
-Full i18n support (EN + RU), clean uninstallation via `uninstall.php`, and WordPress.org release polish.
+Full i18n support, clean uninstallation via `uninstall.php`, and WordPress.org release polish.

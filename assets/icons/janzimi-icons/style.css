@@ -1,10 +1,7 @@
 @font-face {
   font-family: 'janzimi-icons';
-  src:  url('fonts/janzimi-icons.eot?umqeal');
-  src:  url('fonts/janzimi-icons.eot?umqeal#iefix') format('embedded-opentype'),
-    url('fonts/janzimi-icons.ttf?umqeal') format('truetype'),
-    url('fonts/janzimi-icons.woff?umqeal') format('woff'),
-    url('fonts/janzimi-icons.svg?umqeal#janzimi-icons') format('svg');
+  src: url('fonts/janzimi-icons.woff?umqeal') format('woff'),
+    url('fonts/janzimi-icons.ttf?umqeal') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: block;

@@ -59,22 +59,8 @@ class JZM_Docs_Settings {
         return max( $min, min( $max, (int) $value ) );
     }
 
-    private function get_uploads_rel_root() {
-        $root_real    = realpath( ABSPATH );
-        $root         = untrailingslashit( wp_normalize_path( false !== $root_real ? $root_real : ABSPATH ) );
-        $uploads      = wp_upload_dir();
-        $basedir      = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : ( WP_CONTENT_DIR . '/uploads' );
-        $uploads_real = realpath( $basedir );
-        $uploads_root = untrailingslashit( wp_normalize_path( false !== $uploads_real ? $uploads_real : $basedir ) );
-
-        if ( strpos( $uploads_root . '/', $root . '/' ) === 0 ) {
-            return substr( $uploads_root, strlen( $root ) + 1 );
-        }
-        return 'wp-content/uploads';
-    }
-
     private function sanitize_uploads_folder( $raw_folder, $fallback ) {
-        $uploads_rel = $this->get_uploads_rel_root();
+        $uploads_rel = JZM_Docs_Plugin::get_uploads_rel_root();
         $folder      = sanitize_text_field( (string) $raw_folder );
         $folder      = trim( wp_normalize_path( $folder ), '/' );
         $parts       = array();
@@ -272,8 +258,10 @@ class JZM_Docs_Settings {
             wp_die( esc_html__( 'You do not have sufficient permissions to view settings.', 'jzm-docs-for-elementor' ) );
         }
 
-        $settings = JZM_Docs_Plugin::get_settings();
-        $site_url = untrailingslashit( site_url() );
+        $settings            = JZM_Docs_Plugin::get_settings();
+        $site_url            = untrailingslashit( site_url() );
+        $uploads_rel         = JZM_Docs_Plugin::get_uploads_rel_root();
+        $default_placeholder = JZM_Docs_Plugin::get_default_storage_folder();
 
         $type_rows = array(
             'cert' => array(
@@ -363,7 +351,7 @@ class JZM_Docs_Settings {
                                         <th><label for="default_folder"><?php esc_html_e( 'Default folder', 'jzm-docs-for-elementor' ); ?></label></th>
                                         <td>
                                             <div class="jzmdocs-input-group">
-                                                <input type="text" id="default_folder" name="jzmdocs_settings[default_folder]" value="<?php echo esc_attr( $settings['default_folder'] ); ?>" class="regular-text" placeholder="wp-content/uploads/docs" />
+                                                <input type="text" id="default_folder" name="jzmdocs_settings[default_folder]" value="<?php echo esc_attr( $settings['default_folder'] ); ?>" class="regular-text" placeholder="<?php echo esc_attr( $default_placeholder ); ?>" />
                                                 <button type="button" class="button button-secondary jzmdocs-btn-with-icon" id="jzmdocs-pick-default-folder-btn"><span class="dashicons dashicons-open-folder jzmdocs-icon-folder"></span> <?php esc_html_e( 'Select Folder', 'jzm-docs-for-elementor' ); ?></button>
                                             </div>
                                             <p class="description"><?php esc_html_e( 'Opens automatically when clicking "Select File" in Elementor.', 'jzm-docs-for-elementor' ); ?></p>
@@ -401,7 +389,17 @@ class JZM_Docs_Settings {
                                                     );
                                                     ?>
                                                 </option>
-                                                <option value="no" <?php selected( $settings['use_short_links'] ?? 'yes', 'no' ); ?>><?php esc_html_e( 'No — use full path /wp-content/uploads/...', 'jzm-docs-for-elementor' ); ?></option>
+                                                <option value="no" <?php selected( $settings['use_short_links'] ?? 'yes', 'no' ); ?>>
+                                                    <?php
+                                                    echo esc_html(
+                                                        sprintf(
+                                                            /* translators: %s: relative uploads directory path */
+                                                            __( 'No — use full path /%s/...', 'jzm-docs-for-elementor' ),
+                                                            $uploads_rel
+                                                        )
+                                                    );
+                                                    ?>
+                                                </option>
                                             </select>
                                             <p class="description">
                                                 <?php

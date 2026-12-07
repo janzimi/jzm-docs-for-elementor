@@ -63,33 +63,6 @@ class JZM_Docs_Dashboard {
         exit;
     }
 
-    private function get_root_path() {
-        $real = realpath( ABSPATH );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : ABSPATH ) );
-    }
-
-    private function get_uploads_root_path() {
-        $uploads = wp_upload_dir();
-        $basedir = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : ( WP_CONTENT_DIR . '/uploads' );
-        $real    = realpath( $basedir );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : $basedir ) );
-    }
-
-    private function get_uploads_rel_root() {
-        $root         = $this->get_root_path();
-        $uploads_root = $this->get_uploads_root_path();
-        if ( strpos( $uploads_root . '/', $root . '/' ) === 0 ) {
-            return substr( $uploads_root, strlen( $root ) + 1 );
-        }
-        return 'wp-content/uploads';
-    }
-
-    private function is_inside_uploads_abs( $abs_path ) {
-        $uploads_root = $this->get_uploads_root_path();
-        $norm         = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
-        return ( $norm === $uploads_root || strpos( $norm . '/', $uploads_root . '/' ) === 0 );
-    }
-
     private function get_allowed_extensions() {
         $mimes = class_exists( 'JZM_Docs_File_Manager' )
             ? JZM_Docs_File_Manager::get_allowed_mime_types()
@@ -125,15 +98,14 @@ class JZM_Docs_Dashboard {
         );
 
         $settings    = JZM_Docs_Plugin::get_settings();
-        $root        = $this->get_root_path();
-        $uploads_rel = $this->get_uploads_rel_root();
+        $uploads_rel = JZM_Docs_Plugin::get_uploads_rel_root();
         $def_folder  = trim( wp_normalize_path( (string) ( $settings['default_folder'] ?? $uploads_rel ) ), '/' );
         if ( '' === $def_folder || ( strtolower( $def_folder ) !== strtolower( $uploads_rel ) && strpos( strtolower( $def_folder ), strtolower( $uploads_rel ) . '/' ) !== 0 ) ) {
             $def_folder = $uploads_rel;
         }
 
-        $def_abs = realpath( $root . '/' . $def_folder );
-        if ( false === $def_abs || ! is_dir( $def_abs ) || ! $this->is_inside_uploads_abs( $def_abs ) ) {
+        $def_abs = JZM_Docs_Plugin::resolve_uploads_path( $def_folder, true );
+        if ( false === $def_abs || ! is_dir( $def_abs ) ) {
             set_transient( self::TRANSIENT_KEY, $stats, HOUR_IN_SECONDS );
             return $stats;
         }
@@ -162,11 +134,10 @@ class JZM_Docs_Dashboard {
                 }
 
                 $full_norm = wp_normalize_path( $file_info->getPathname() );
-                if ( ! $this->is_inside_uploads_abs( $full_norm ) || strpos( $full_norm, $root . '/' ) !== 0 ) {
+                $rel_path  = JZM_Docs_Plugin::to_uploads_rel_path( $full_norm );
+                if ( '' === $rel_path ) {
                     continue;
                 }
-
-                $rel_path = substr( $full_norm, strlen( $root ) + 1 );
 
                 $stats['total_files']++;
                 $stats['total_size'] += (int) $file_info->getSize();
@@ -210,8 +181,7 @@ class JZM_Docs_Dashboard {
         if ( $use_short_links && class_exists( 'JZM_Docs_Short_Links' ) ) {
             return JZM_Docs_Short_Links::get_short_url( $rel_path );
         }
-        $segments = explode( '/', trim( (string) $rel_path, '/' ) );
-        return site_url( '/' . implode( '/', array_map( 'rawurlencode', $segments ) ) );
+        return JZM_Docs_Plugin::build_uploads_url( $rel_path );
     }
 
     private function get_top_downloads( $clicks_map, $use_short_links, $limit = 5 ) {

@@ -80,7 +80,7 @@ class JZM_Docs_File_Manager {
         );
 
         $settings       = JZM_Docs_Plugin::get_settings();
-        $default_folder = trim( wp_normalize_path( (string) ( $settings['default_folder'] ?? 'wp-content/uploads' ) ), '/' );
+        $default_folder = trim( wp_normalize_path( (string) ( $settings['default_folder'] ?? JZM_Docs_Plugin::get_default_storage_folder() ) ), '/' );
         $nonce          = wp_create_nonce( 'jzmdocs_fm_nonce' );
 
         $icon_map = array(
@@ -265,97 +265,28 @@ class JZM_Docs_File_Manager {
         return ( $wp_filesystem instanceof WP_Filesystem_Base ) ? $wp_filesystem : null;
     }
 
-    private function get_root_path() {
-        $real = realpath( ABSPATH );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : ABSPATH ) );
-    }
-
     private function get_uploads_root_path() {
-        $uploads = wp_upload_dir();
-        $basedir = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : ( WP_CONTENT_DIR . '/uploads' );
-        $real    = realpath( $basedir );
-        return untrailingslashit( wp_normalize_path( false !== $real ? $real : $basedir ) );
+        return JZM_Docs_Plugin::get_uploads_basedir();
     }
 
     private function get_uploads_rel_root() {
-        $root         = $this->get_root_path();
-        $uploads_root = $this->get_uploads_root_path();
-        if ( strpos( $uploads_root . '/', $root . '/' ) === 0 ) {
-            return substr( $uploads_root, strlen( $root ) + 1 );
-        }
-        return 'wp-content/uploads';
+        return JZM_Docs_Plugin::get_uploads_rel_root();
     }
 
     private function is_inside_uploads_abs( $abs_path ) {
-        $uploads_root = $this->get_uploads_root_path();
-        $norm         = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
-        return ( $norm === $uploads_root || strpos( $norm . '/', $uploads_root . '/' ) === 0 );
+        return JZM_Docs_Plugin::is_inside_uploads_abs( $abs_path );
     }
 
     private function resolve_safe_path( $rel_path, $must_exist = true ) {
-        $root     = $this->get_root_path();
-        $rel_path = str_replace( "\0", '', (string) $rel_path );
-        $rel_path = trim( wp_normalize_path( $rel_path ), '/' );
-
-        $parts      = explode( '/', $rel_path );
-        $safe_parts = array();
-        foreach ( $parts as $part ) {
-            if ( '' === $part || '.' === $part ) {
-                continue;
-            }
-            if ( '..' === $part ) {
-                array_pop( $safe_parts );
-            } else {
-                $safe_parts[] = $part;
-            }
-        }
-
-        $clean_rel = implode( '/', $safe_parts );
-        $candidate = '' === $clean_rel ? $root : $root . '/' . $clean_rel;
-
-        if ( $must_exist ) {
-            $real = realpath( $candidate );
-            if ( false === $real ) {
-                return false;
-            }
-            $real_norm = untrailingslashit( wp_normalize_path( $real ) );
-            if ( ! $this->is_inside_uploads_abs( $real_norm ) ) {
-                return false;
-            }
-            return $real_norm;
-        }
-
-        $parent_real = realpath( dirname( $candidate ) );
-        if ( false === $parent_real ) {
-            return false;
-        }
-        $parent_norm = untrailingslashit( wp_normalize_path( $parent_real ) );
-        if ( ! $this->is_inside_uploads_abs( $parent_norm ) ) {
-            return false;
-        }
-        return $parent_norm . '/' . $this->utf8_basename( $candidate );
+        return JZM_Docs_Plugin::resolve_uploads_path( $rel_path, $must_exist );
     }
 
     private function get_relative_path( $abs_path ) {
-        $root = $this->get_root_path();
-        $norm = untrailingslashit( wp_normalize_path( (string) $abs_path ) );
-        if ( $norm === $root ) {
-            return '';
-        }
-        if ( strpos( $norm, $root . '/' ) === 0 ) {
-            return substr( $norm, strlen( $root ) + 1 );
-        }
-        return '';
+        return JZM_Docs_Plugin::to_uploads_rel_path( $abs_path );
     }
 
     private function build_file_url( $rel_path ) {
-        $rel_path = trim( (string) $rel_path, '/' );
-        if ( '' === $rel_path ) {
-            return site_url( '/' );
-        }
-        $segments = explode( '/', $rel_path );
-        $encoded  = array_map( 'rawurlencode', $segments );
-        return site_url( '/' . implode( '/', $encoded ) );
+        return JZM_Docs_Plugin::build_uploads_url( $rel_path );
     }
 
     private function is_protected_path( $rel_path ) {
@@ -513,12 +444,10 @@ class JZM_Docs_File_Manager {
         $abs_dir = $this->resolve_safe_path( $requested_path, true );
 
         if ( ( false === $abs_dir || ! is_dir( $abs_dir ) ) && $is_initial ) {
-            if ( strtolower( $clean_req ) === strtolower( $uploads_rel ) || strpos( strtolower( $clean_req ), strtolower( $uploads_rel ) . '/' ) === 0 ) {
-                $target_create = $this->get_root_path() . '/' . $clean_req;
-                wp_mkdir_p( $target_create );
-                $abs_dir = $this->resolve_safe_path( $clean_req, true );
-            }
-            if ( false === $abs_dir || ! is_dir( $abs_dir ) ) {
+            $created = JZM_Docs_Plugin::ensure_uploads_subdir( $clean_req );
+            if ( false !== $created && is_dir( $created ) ) {
+                $abs_dir = $created;
+            } else {
                 $abs_dir = $this->get_uploads_root_path();
             }
         }
