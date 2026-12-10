@@ -1043,7 +1043,8 @@ class JZM_Docs_Short_Links {
     }
 
     public function ajax_track_click() {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public frontend sendBeacon click counter safe with full-page caching.
+        check_ajax_referer( 'jzmdocs_track_click', 'nonce' );
+
         $raw_url = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
         if ( '' === $raw_url ) {
             status_header( 204 );

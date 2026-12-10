@@ -160,9 +160,10 @@ jQuery(document).ready(function($) {
         var href = $(this).attr('href');
         if (!href || href.indexOf('#') === 0 || href.indexOf('javascript:') === 0) return;
 
-        var ajaxUrl = (window.jzmdocsFrontendConfig && window.jzmdocsFrontendConfig.ajaxUrl)
-            ? window.jzmdocsFrontendConfig.ajaxUrl
-            : '/wp-admin/admin-ajax.php';
+        var cfg = window.jzmdocsFrontendConfig || {};
+        var ajaxUrl = cfg.ajaxUrl || '';
+        var nonce = cfg.nonce || '';
+        if (!ajaxUrl || !nonce) return;
 
         try {
             var seenKey = 'jzmdocs_clicked_' + href;
@@ -173,10 +174,15 @@ jQuery(document).ready(function($) {
         if (navigator.sendBeacon && window.FormData) {
             var fd = new FormData();
             fd.append('action', 'jzmdocs_track_click');
+            fd.append('nonce', nonce);
             fd.append('url', href);
             navigator.sendBeacon(ajaxUrl, fd);
         } else {
-            $.post(ajaxUrl, { action: 'jzmdocs_track_click', url: href });
+            $.post(ajaxUrl, {
+                action: 'jzmdocs_track_click',
+                nonce: nonce,
+                url: href
+            });
         }
     });
 });

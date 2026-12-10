@@ -1,8 +1,8 @@
 <?php
 /**
-* Plugin Name: JZM Docs for Elementor
+ * Plugin Name: JZM Docs for Elementor
  * Description: Document list widget for Elementor with a file-type icon set, uploads file manager, /docs/ short links, and automatic PDF digital signature parsing.
- * Version: 3.2.0
+ * Version: 3.2.1
  * Author: Janzimi
  * Author URI: https://github.com/janzimi
  * Requires at least: 6.0
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'JZMDOCS_VERSION', '3.2.0' );
+define( 'JZMDOCS_VERSION', '3.2.1' );
 define( 'JZMDOCS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'JZMDOCS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -430,6 +430,7 @@ class JZM_Docs_Plugin {
         wp_register_script( 'jzmdocs-tooltip', JZMDOCS_URL . 'assets/js/tooltip.js', array( 'jquery' ), JZMDOCS_VERSION, true );
         wp_localize_script( 'jzmdocs-tooltip', 'jzmdocsFrontendConfig', array(
             'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+            'nonce'         => wp_create_nonce( 'jzmdocs_track_click' ),
             'tooltipEnable' => $tooltip_enable ? 'yes' : 'no',
         ) );
 
@@ -541,6 +542,7 @@ class JZM_Docs_Plugin {
         wp_enqueue_script( 'jzmdocs-tooltip', JZMDOCS_URL . 'assets/js/tooltip.js', array( 'jquery' ), JZMDOCS_VERSION, true );
         wp_localize_script( 'jzmdocs-tooltip', 'jzmdocsFrontendConfig', array(
             'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+            'nonce'         => wp_create_nonce( 'jzmdocs_track_click' ),
             'tooltipEnable' => $tooltip_enable ? 'yes' : 'no',
         ) );
     }

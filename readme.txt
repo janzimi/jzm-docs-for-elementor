@@ -2,9 +2,9 @@
 Contributors: janzimi
 Tags: elementor, documents, file manager, pdf, short links
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,9 @@ No. Media Library protection is disabled by default on new installations and can
 
 == Changelog ==
 
+= 3.2.1 =
+* Added WordPress nonce verification (`jzmdocs_track_click`) to the public click-tracking AJAX endpoint.
+
 = 3.2.0 =
 * Full internationalization (i18n) ready for WordPress.org language packs (`translate.wordpress.org`).
 * Added `uninstall.php` for clean removal of plugin options and transients (including multisite).
@@ -97,5 +100,5 @@ No. Media Library protection is disabled by default on new installations and can
 
 == Upgrade Notice ==
 
-= 3.2.0 =
-Full i18n support, clean uninstallation via `uninstall.php`, and WordPress.org release polish.
+= 3.2.1 =
+Security hardening: added nonce verification to the frontend click-tracking AJAX endpoint.
